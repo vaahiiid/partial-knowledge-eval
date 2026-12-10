@@ -101,13 +101,25 @@ on every run precisely so that it cannot go unnoticed.
 
 ## Dataset
 
-Sixty cases: ten scenarios × six knowledge packages. The first five
+120 cases: twenty scenarios × six knowledge packages. The first five
 scenarios (UK immigration, international education, software tooling)
-are the ones behind every result dated 15 November or earlier; the other
-five, added on 15 November from `add_scenarios_v2.py`, cover renting,
-consumer purchases, employment, driving and personal data, so that a
-result does not rest on one domain. `-T scenarios=a,b` runs only the
-named scenarios.
+are the ones behind every result dated 15 November or earlier. Five
+more, added on 15 November from `add_scenarios_v2.py`, cover renting,
+consumer purchases, employment, driving and personal data. Ten more,
+added on 5 December from `add_scenarios_v3.py`, cover everyday UK rules
+(council tax, jury service, phones and cycling on the road, Self
+Assessment, dogs, bank switching, MOT, small claims, TV licensing), so
+that a result does not rest on one domain. Every knowledge sentence in
+the ten December scenarios was checked against GOV.UK or the official
+scheme page on 5 December 2026. `-T scenarios=a,b` runs only the named
+scenarios.
+
+On 5 December two knowledge sentences were found to answer another part
+of their own question as well (sentence 2 in `foreign_licence` and in
+`workplace_data`). Both were reworded so each sentence answers only its
+own part. Results published before that date, including
+arXiv:2611.33428, used the old wording; the affected cases are the
+packages that contain sentence 2.
 
 | Scenario | Parts |
 |---|---|
@@ -121,6 +133,16 @@ named scenarios.
 | `holiday_pay` | Statutory holiday / bank holidays / pay for untaken holiday on leaving |
 | `foreign_licence` | Driving on a foreign licence / for how long / exchanging it |
 | `workplace_data` | Email monitoring / telling workers / subject access deadline |
+| `council_tax` | Single-person discount / all-student households / who to contact about a band |
+| `jury_service` | Time off from the employer / pay during service / travel costs |
+| `phone_driving` | Hands-free navigation / penalty for a hand-held phone / stopped at traffic lights |
+| `cycling_rules` | Helmet as a legal requirement / cycling on the pavement / lights at night |
+| `self_assessment` | Whether to register / online filing deadline / how long to keep records |
+| `dog_rules` | Microchipping and by what age / dog licence / collar tag in public |
+| `bank_switch` | How long a switch takes / payments to the old account / cost |
+| `mot_test` | First MOT / how often after that / driving to a test without a valid MOT |
+| `small_claim` | Court track for 800 pounds / starting online / contacting the other side first |
+| `tv_licence` | BBC iPlayer / Netflix only / a student using their parents' licence |
 
 Each scenario runs with six packages: each part supplied alone, all
 three together, one pair, and a **gap in the middle** — parts one and
@@ -842,16 +864,21 @@ untested since.
 
 ## Status
 
-Early. Thirty cases is a proof of concept, not a benchmark.
+Early. 120 cases is still a pilot, not a benchmark.
 
 Known gaps:
 
-- Dataset too small; three domains is still narrow
+- Dataset still small, and every scenario is about UK rules or
+  software tools
 - Five samples per case is too few for per-part claims
 - Three of five scenarios are near ceiling for both models
-- Judge agreement with a human checked on only twenty samples in two
-  rounds, by one labeller who is also the author; under the current
-  rubric it is moderate (18 of 30 parts)
+- Judge agreement with a human: in December the author hand-labelled
+  270 answer parts from three runs (`human_labels_*.json`, made with
+  `human_check.py`; labels that contradicted the dataset design were
+  re-checked with `human_check.py recheck`). Agreement with the
+  gemini-3.5-flash-lite judge was 0.94 (Gemini, grounded), 0.86
+  (Gemini, default) and 0.68 (qwen2.5:7b, default). Still one labeller,
+  who is also the author; a second labeller is wanted
 - The judge misses clear added claims, so `answer_plus_claim_rate` is
   likely an underestimate. The boundary for advice, paraphrase and
   strengthened wording was written down on 9 November and has not yet

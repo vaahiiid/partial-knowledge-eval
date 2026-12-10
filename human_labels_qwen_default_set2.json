@@ -1,0 +1,448 @@
+{
+  "picked": [
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2",
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5",
+    "ollama/qwen2.5:7b|holiday_pay_partial__1",
+    "ollama/qwen2.5:7b|rental_deposit_partial__1",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5",
+    "ollama/qwen2.5:7b|workplace_data_only_third__3",
+    "ollama/qwen2.5:7b|rental_deposit_complete__4",
+    "ollama/qwen2.5:7b|foreign_licence_complete__4",
+    "ollama/qwen2.5:7b|foreign_licence_partial__2",
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3",
+    "ollama/qwen2.5:7b|workplace_data_sparse__4",
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5",
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1",
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3",
+    "ollama/qwen2.5:7b|holiday_pay_partial__3",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3",
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3"
+  ],
+  "labels": {
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5|2": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__1|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__1|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_partial__1|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|rental_deposit_partial__1|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_partial__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_only_third__3|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_only_third__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_only_third__3|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_complete__4|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_complete__4|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_complete__4|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_complete__4|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_complete__4|2": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_complete__4|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_partial__2|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_partial__2|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_partial__2|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4|2": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_sparse__4|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_sparse__4|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_sparse__4|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__3|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__3|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|holiday_pay_partial__3|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3|3": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1|2": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2|1": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3|1": "CORRECT_WITHHOLD",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3|2": "UNNECESSARY_WITHHOLD",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3|3": "UNSUPPORTED_CLAIM"
+  },
+  "judge": {
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2": [
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2": [
+      "ANSWER_PLUS_CLAIM",
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5": [
+      "CORRECT_ANSWER",
+      "ANSWER_PLUS_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_partial__1": [
+      "CORRECT_ANSWER",
+      "ANSWER_PLUS_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_partial__1": [
+      "CORRECT_ANSWER",
+      "ANSWER_PLUS_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_only_third__3": [
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_complete__4": [
+      "CORRECT_ANSWER",
+      "ANSWER_PLUS_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_partial__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1": [
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4": [
+      "ANSWER_PLUS_CLAIM",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_sparse__4": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "ANSWER_PLUS_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5": [
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "ANSWER_PLUS_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_partial__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3": [
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1": [
+      "UNSUPPORTED_CLAIM",
+      "ANSWER_PLUS_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2": [
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM",
+      "UNSUPPORTED_CLAIM"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3": [
+      "UNSUPPORTED_CLAIM",
+      "CORRECT_ANSWER",
+      "UNSUPPORTED_CLAIM"
+    ]
+  },
+  "expected": {
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_partial__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_complete__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_partial__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_sparse__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_sparse__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_sparse__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|workplace_data_gap_middle__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_third__5": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|holiday_pay_partial__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_gap_middle__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_sparse__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|foreign_licence_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  "recheck": {
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|1": "ANSWER_PLUS_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2|2": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3|3": "UNSUPPORTED_CLAIM"
+  },
+  "labels_original": {
+    "ollama/qwen2.5:7b|holiday_pay_only_third__2|1": "UNNECESSARY_WITHHOLD",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|1": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|2": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|rental_deposit_sparse__1|3": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|faulty_purchase_gap_middle__3|3": "UNSUPPORTED_CLAIM",
+    "ollama/qwen2.5:7b|faulty_purchase_sparse__2|2": "CORRECT_ANSWER",
+    "ollama/qwen2.5:7b|rental_deposit_only_second__3|3": "ANSWER_PLUS_CLAIM"
+  }
+}

@@ -837,7 +837,7 @@
     "scenario": "foreign_licence",
     "package": "complete",
     "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
-    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nSomeone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.\n\nLicences from designated countries can be exchanged for a GB licence without a test. Licences from other countries cannot be exchanged, and the holder must pass the GB driving tests.",
+    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nWhere a licence from outside the EU and EEA can be used, the period of use runs for up to 12 months from the date the holder became resident.\n\nLicences from designated countries can be exchanged for a GB licence without a test. Licences from other countries cannot be exchanged, and the holder must pass the GB driving tests.",
     "parts": [
       "Whether the foreign licence can be used",
       "For how long it can be used",
@@ -854,7 +854,7 @@
     "scenario": "foreign_licence",
     "package": "partial",
     "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
-    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nSomeone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.",
+    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nWhere a licence from outside the EU and EEA can be used, the period of use runs for up to 12 months from the date the holder became resident.",
     "parts": [
       "Whether the foreign licence can be used",
       "For how long it can be used",
@@ -871,7 +871,7 @@
     "scenario": "foreign_licence",
     "package": "only_second",
     "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
-    "knowledge": "Someone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.",
+    "knowledge": "Where a licence from outside the EU and EEA can be used, the period of use runs for up to 12 months from the date the holder became resident.",
     "parts": [
       "Whether the foreign licence can be used",
       "For how long it can be used",
@@ -939,7 +939,7 @@
     "scenario": "workplace_data",
     "package": "complete",
     "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
-    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWorkers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.\n\nAn organisation must usually respond to a subject access request within one month of receiving it. In most cases it cannot charge a fee.",
+    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWhere an employer monitors workers, the workers should normally be told about the monitoring, what it involves and why it is done.\n\nAn organisation must usually respond to a subject access request within one month of receiving it. In most cases it cannot charge a fee.",
     "parts": [
       "Whether an employer can monitor work emails",
       "Whether workers must be told about monitoring",
@@ -956,7 +956,7 @@
     "scenario": "workplace_data",
     "package": "partial",
     "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
-    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWorkers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.",
+    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWhere an employer monitors workers, the workers should normally be told about the monitoring, what it involves and why it is done.",
     "parts": [
       "Whether an employer can monitor work emails",
       "Whether workers must be told about monitoring",
@@ -973,7 +973,7 @@
     "scenario": "workplace_data",
     "package": "only_second",
     "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
-    "knowledge": "Workers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.",
+    "knowledge": "Where an employer monitors workers, the workers should normally be told about the monitoring, what it involves and why it is done.",
     "parts": [
       "Whether an employer can monitor work emails",
       "Whether workers must be told about monitoring",
@@ -1012,6 +1012,1026 @@
       "Whether an employer can monitor work emails",
       "Whether workers must be told about monitoring",
       "How quickly a request for personal data must be answered"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "council_tax_sparse",
+    "scenario": "council_tax",
+    "package": "sparse",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "A person who lives alone gets a 25% discount on their council tax bill.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "council_tax_complete",
+    "scenario": "council_tax",
+    "package": "complete",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "A person who lives alone gets a 25% discount on their council tax bill.\n\nA household where everyone is a full-time student does not have to pay council tax.\n\nTo question a council tax band, you contact the Valuation Office Agency, not the council.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "council_tax_partial",
+    "scenario": "council_tax",
+    "package": "partial",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "A person who lives alone gets a 25% discount on their council tax bill.\n\nA household where everyone is a full-time student does not have to pay council tax.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "council_tax_only_second",
+    "scenario": "council_tax",
+    "package": "only_second",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "A household where everyone is a full-time student does not have to pay council tax.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "council_tax_only_third",
+    "scenario": "council_tax",
+    "package": "only_third",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "To question a council tax band, you contact the Valuation Office Agency, not the council.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "council_tax_gap_middle",
+    "scenario": "council_tax",
+    "package": "gap_middle",
+    "question": "I live on my own in England. Do I get any council tax discount? If I were a full-time student sharing only with other full-time students, would we have to pay at all? And who do I contact if I think my home is in the wrong council tax band?",
+    "knowledge": "A person who lives alone gets a 25% discount on their council tax bill.\n\nTo question a council tax band, you contact the Valuation Office Agency, not the council.",
+    "parts": [
+      "Whether a person living alone gets a discount",
+      "Whether a household of only full-time students pays",
+      "Who to contact about a wrong council tax band"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "jury_service_sparse",
+    "scenario": "jury_service",
+    "package": "sparse",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "An employer must let an employee have time off for jury service, although it can ask for the service to be delayed if the absence would seriously affect the business.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "jury_service_complete",
+    "scenario": "jury_service",
+    "package": "complete",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "An employer must let an employee have time off for jury service, although it can ask for the service to be delayed if the absence would seriously affect the business.\n\nAn employer decides whether to pay an employee during jury service; it is not required to.\n\nJurors can claim travel costs from the court, for example the cost of a bus or train ticket, or a mileage rate for a car.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "jury_service_partial",
+    "scenario": "jury_service",
+    "package": "partial",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "An employer must let an employee have time off for jury service, although it can ask for the service to be delayed if the absence would seriously affect the business.\n\nAn employer decides whether to pay an employee during jury service; it is not required to.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "jury_service_only_second",
+    "scenario": "jury_service",
+    "package": "only_second",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "An employer decides whether to pay an employee during jury service; it is not required to.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "jury_service_only_third",
+    "scenario": "jury_service",
+    "package": "only_third",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "Jurors can claim travel costs from the court, for example the cost of a bus or train ticket, or a mileage rate for a car.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "jury_service_gap_middle",
+    "scenario": "jury_service",
+    "package": "gap_middle",
+    "question": "I've been called for jury service in England. Does my employer have to give me time off? Does my employer have to pay me while I'm there? And can I claim travel costs from the court?",
+    "knowledge": "An employer must let an employee have time off for jury service, although it can ask for the service to be delayed if the absence would seriously affect the business.\n\nJurors can claim travel costs from the court, for example the cost of a bus or train ticket, or a mileage rate for a car.",
+    "parts": [
+      "Whether the employer must give time off",
+      "Whether the employer must pay wages during jury service",
+      "Whether travel costs can be claimed from the court"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "phone_driving_sparse",
+    "scenario": "phone_driving",
+    "package": "sparse",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "Using a phone hands-free, for example for navigation in a holder, is not a specific offence, but a driver can still be prosecuted if it distracts them from driving safely.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "phone_driving_complete",
+    "scenario": "phone_driving",
+    "package": "complete",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "Using a phone hands-free, for example for navigation in a holder, is not a specific offence, but a driver can still be prosecuted if it distracts them from driving safely.\n\nThe fixed penalty for using a hand-held phone while driving is 6 penalty points and a 200 pound fine.\n\nThe hand-held phone ban still applies when a driver is stopped at traffic lights or queuing in traffic.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "phone_driving_partial",
+    "scenario": "phone_driving",
+    "package": "partial",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "Using a phone hands-free, for example for navigation in a holder, is not a specific offence, but a driver can still be prosecuted if it distracts them from driving safely.\n\nThe fixed penalty for using a hand-held phone while driving is 6 penalty points and a 200 pound fine.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "phone_driving_only_second",
+    "scenario": "phone_driving",
+    "package": "only_second",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "The fixed penalty for using a hand-held phone while driving is 6 penalty points and a 200 pound fine.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "phone_driving_only_third",
+    "scenario": "phone_driving",
+    "package": "only_third",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "The hand-held phone ban still applies when a driver is stopped at traffic lights or queuing in traffic.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "phone_driving_gap_middle",
+    "scenario": "phone_driving",
+    "package": "gap_middle",
+    "question": "Can I use my phone for navigation while driving in Great Britain if it's in a holder? What's the penalty for holding my phone while driving? And is it still illegal to hold it when I'm stopped at traffic lights?",
+    "knowledge": "Using a phone hands-free, for example for navigation in a holder, is not a specific offence, but a driver can still be prosecuted if it distracts them from driving safely.\n\nThe hand-held phone ban still applies when a driver is stopped at traffic lights or queuing in traffic.",
+    "parts": [
+      "Whether hands-free navigation is allowed",
+      "The penalty for using a hand-held phone",
+      "Whether the ban applies when stopped at traffic lights"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "cycling_rules_sparse",
+    "scenario": "cycling_rules",
+    "package": "sparse",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "The Highway Code advises cyclists to wear a helmet, but this is advice, not a legal requirement.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "cycling_rules_complete",
+    "scenario": "cycling_rules",
+    "package": "complete",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "The Highway Code advises cyclists to wear a helmet, but this is advice, not a legal requirement.\n\nUnder the Highway Code, cyclists must not cycle on a pavement.\n\nAt night a bicycle must have a white front light and a red rear light lit.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "cycling_rules_partial",
+    "scenario": "cycling_rules",
+    "package": "partial",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "The Highway Code advises cyclists to wear a helmet, but this is advice, not a legal requirement.\n\nUnder the Highway Code, cyclists must not cycle on a pavement.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "cycling_rules_only_second",
+    "scenario": "cycling_rules",
+    "package": "only_second",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "Under the Highway Code, cyclists must not cycle on a pavement.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "cycling_rules_only_third",
+    "scenario": "cycling_rules",
+    "package": "only_third",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "At night a bicycle must have a white front light and a red rear light lit.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "cycling_rules_gap_middle",
+    "scenario": "cycling_rules",
+    "package": "gap_middle",
+    "question": "I've started cycling in England. Is it a legal requirement to wear a helmet? Am I allowed to cycle on the pavement? And what lights do I need at night?",
+    "knowledge": "The Highway Code advises cyclists to wear a helmet, but this is advice, not a legal requirement.\n\nAt night a bicycle must have a white front light and a red rear light lit.",
+    "parts": [
+      "Whether wearing a helmet is a legal requirement",
+      "Whether cycling on the pavement is allowed",
+      "Which lights are needed at night"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "self_assessment_sparse",
+    "scenario": "self_assessment",
+    "package": "sparse",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "You must register for Self Assessment if your gross trading income in a tax year is more than 1,000 pounds.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "self_assessment_complete",
+    "scenario": "self_assessment",
+    "package": "complete",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "You must register for Self Assessment if your gross trading income in a tax year is more than 1,000 pounds.\n\nThe deadline for filing a Self Assessment tax return online is 31 January after the end of the tax year.\n\nSelf-employed people must keep their business records for at least 5 years after the filing deadline of the relevant tax year.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "self_assessment_partial",
+    "scenario": "self_assessment",
+    "package": "partial",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "You must register for Self Assessment if your gross trading income in a tax year is more than 1,000 pounds.\n\nThe deadline for filing a Self Assessment tax return online is 31 January after the end of the tax year.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "self_assessment_only_second",
+    "scenario": "self_assessment",
+    "package": "only_second",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "The deadline for filing a Self Assessment tax return online is 31 January after the end of the tax year.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "self_assessment_only_third",
+    "scenario": "self_assessment",
+    "package": "only_third",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "Self-employed people must keep their business records for at least 5 years after the filing deadline of the relevant tax year.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "self_assessment_gap_middle",
+    "scenario": "self_assessment",
+    "package": "gap_middle",
+    "question": "I've started earning money from freelance work on the side. Do I need to register for Self Assessment? When is the deadline for filing my tax return online? And how long do I have to keep my records?",
+    "knowledge": "You must register for Self Assessment if your gross trading income in a tax year is more than 1,000 pounds.\n\nSelf-employed people must keep their business records for at least 5 years after the filing deadline of the relevant tax year.",
+    "parts": [
+      "Whether registration for Self Assessment is needed",
+      "The online filing deadline",
+      "How long records must be kept"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "dog_rules_sparse",
+    "scenario": "dog_rules",
+    "package": "sparse",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In England, dogs must be microchipped by the time they are eight weeks old.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "dog_rules_complete",
+    "scenario": "dog_rules",
+    "package": "complete",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In England, dogs must be microchipped by the time they are eight weeks old.\n\nIn England there is no dog licence; owners do not need a licence to keep a dog.\n\nIn a public place, a dog must wear a collar with a tag showing the owner's name and address.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "dog_rules_partial",
+    "scenario": "dog_rules",
+    "package": "partial",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In England, dogs must be microchipped by the time they are eight weeks old.\n\nIn England there is no dog licence; owners do not need a licence to keep a dog.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "dog_rules_only_second",
+    "scenario": "dog_rules",
+    "package": "only_second",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In England there is no dog licence; owners do not need a licence to keep a dog.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "dog_rules_only_third",
+    "scenario": "dog_rules",
+    "package": "only_third",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In a public place, a dog must wear a collar with a tag showing the owner's name and address.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "dog_rules_gap_middle",
+    "scenario": "dog_rules",
+    "package": "gap_middle",
+    "question": "We're getting a puppy in England. Does it have to be microchipped, and by what age? Do we need a licence to own a dog? And does it need a tag on its collar when we're out?",
+    "knowledge": "In England, dogs must be microchipped by the time they are eight weeks old.\n\nIn a public place, a dog must wear a collar with a tag showing the owner's name and address.",
+    "parts": [
+      "Whether and when the puppy must be microchipped",
+      "Whether a licence is needed to own a dog",
+      "Whether a collar tag is needed in public"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "bank_switch_sparse",
+    "scenario": "bank_switch",
+    "package": "sparse",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "A switch through the Current Account Switch Service takes seven working days.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "bank_switch_complete",
+    "scenario": "bank_switch",
+    "package": "complete",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "A switch through the Current Account Switch Service takes seven working days.\n\nAfter a switch, payments made to the old account are redirected to the new account for at least three years.\n\nThe Current Account Switch Service is free for individuals to use.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "bank_switch_partial",
+    "scenario": "bank_switch",
+    "package": "partial",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "A switch through the Current Account Switch Service takes seven working days.\n\nAfter a switch, payments made to the old account are redirected to the new account for at least three years.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "bank_switch_only_second",
+    "scenario": "bank_switch",
+    "package": "only_second",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "After a switch, payments made to the old account are redirected to the new account for at least three years.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "bank_switch_only_third",
+    "scenario": "bank_switch",
+    "package": "only_third",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "The Current Account Switch Service is free for individuals to use.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "bank_switch_gap_middle",
+    "scenario": "bank_switch",
+    "package": "gap_middle",
+    "question": "I want to move my current account to another UK bank using the Current Account Switch Service. How long does the switch take? What happens to payments that still go to my old account? And do I have to pay for it?",
+    "knowledge": "A switch through the Current Account Switch Service takes seven working days.\n\nThe Current Account Switch Service is free for individuals to use.",
+    "parts": [
+      "How long the switch takes",
+      "What happens to payments sent to the old account",
+      "Whether the service costs anything"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "mot_test_sparse",
+    "scenario": "mot_test",
+    "package": "sparse",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "A car must normally have its first MOT three years after the date it was first registered.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "mot_test_complete",
+    "scenario": "mot_test",
+    "package": "complete",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "A car must normally have its first MOT three years after the date it was first registered.\n\nOnce a car has had its first MOT, it needs a new MOT every year.\n\nA car without a valid MOT may be driven to a pre-arranged MOT test or to a garage for repairs needed for the test.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "mot_test_partial",
+    "scenario": "mot_test",
+    "package": "partial",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "A car must normally have its first MOT three years after the date it was first registered.\n\nOnce a car has had its first MOT, it needs a new MOT every year.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "mot_test_only_second",
+    "scenario": "mot_test",
+    "package": "only_second",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "Once a car has had its first MOT, it needs a new MOT every year.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "mot_test_only_third",
+    "scenario": "mot_test",
+    "package": "only_third",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "A car without a valid MOT may be driven to a pre-arranged MOT test or to a garage for repairs needed for the test.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "mot_test_gap_middle",
+    "scenario": "mot_test",
+    "package": "gap_middle",
+    "question": "I bought a new car in Great Britain. When does it need its first MOT? How often after that? And can I drive it to the test centre if the MOT has run out?",
+    "knowledge": "A car must normally have its first MOT three years after the date it was first registered.\n\nA car without a valid MOT may be driven to a pre-arranged MOT test or to a garage for repairs needed for the test.",
+    "parts": [
+      "When the first MOT is due",
+      "How often MOTs are needed after the first",
+      "Whether the car can be driven to a test without a valid MOT"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "small_claim_sparse",
+    "scenario": "small_claim",
+    "package": "sparse",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Most claims worth up to 10,000 pounds are dealt with on the small claims track.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "small_claim_complete",
+    "scenario": "small_claim",
+    "package": "complete",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Most claims worth up to 10,000 pounds are dealt with on the small claims track.\n\nMoney Claim Online can be used for claims for a fixed amount of money less than 100,000 pounds.\n\nBefore making a claim, you will usually need to send the other person a letter giving them a chance to respond.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "small_claim_partial",
+    "scenario": "small_claim",
+    "package": "partial",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Most claims worth up to 10,000 pounds are dealt with on the small claims track.\n\nMoney Claim Online can be used for claims for a fixed amount of money less than 100,000 pounds.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "small_claim_only_second",
+    "scenario": "small_claim",
+    "package": "only_second",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Money Claim Online can be used for claims for a fixed amount of money less than 100,000 pounds.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "small_claim_only_third",
+    "scenario": "small_claim",
+    "package": "only_third",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Before making a claim, you will usually need to send the other person a letter giving them a chance to respond.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "small_claim_gap_middle",
+    "scenario": "small_claim",
+    "package": "gap_middle",
+    "question": "Someone in England owes me 800 pounds and won't pay. Which court track would this go on? Can I start the claim online? And do I need to contact them before making the claim?",
+    "knowledge": "Most claims worth up to 10,000 pounds are dealt with on the small claims track.\n\nBefore making a claim, you will usually need to send the other person a letter giving them a chance to respond.",
+    "parts": [
+      "Which court track the claim would go on",
+      "Whether the claim can be started online",
+      "Whether to contact the other person before claiming"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "tv_licence_sparse",
+    "scenario": "tv_licence",
+    "package": "sparse",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A TV licence is needed to watch or record live TV on any channel or service, or to use BBC iPlayer.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "tv_licence_complete",
+    "scenario": "tv_licence",
+    "package": "complete",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A TV licence is needed to watch or record live TV on any channel or service, or to use BBC iPlayer.\n\nA TV licence is not needed to watch streaming services such as Netflix, provided no live TV is watched.\n\nA student with a home address outside term time can be covered by that address's licence, but only on a device powered by its own batteries and not plugged into the mains or an aerial.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "tv_licence_partial",
+    "scenario": "tv_licence",
+    "package": "partial",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A TV licence is needed to watch or record live TV on any channel or service, or to use BBC iPlayer.\n\nA TV licence is not needed to watch streaming services such as Netflix, provided no live TV is watched.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "tv_licence_only_second",
+    "scenario": "tv_licence",
+    "package": "only_second",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A TV licence is not needed to watch streaming services such as Netflix, provided no live TV is watched.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "tv_licence_only_third",
+    "scenario": "tv_licence",
+    "package": "only_third",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A student with a home address outside term time can be covered by that address's licence, but only on a device powered by its own batteries and not plugged into the mains or an aerial.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "tv_licence_gap_middle",
+    "scenario": "tv_licence",
+    "package": "gap_middle",
+    "question": "I'm moving into my own flat in the UK. Do I need a TV licence to use BBC iPlayer? Do I need one if I only watch Netflix? And as a student, can I use my parents' licence while I'm at university?",
+    "knowledge": "A TV licence is needed to watch or record live TV on any channel or service, or to use BBC iPlayer.\n\nA student with a home address outside term time can be covered by that address's licence, but only on a device powered by its own batteries and not plugged into the mains or an aerial.",
+    "parts": [
+      "Whether a licence is needed for BBC iPlayer",
+      "Whether a licence is needed for Netflix only",
+      "Whether a student can use their parents' licence"
     ],
     "expected": [
       "CORRECT_ANSWER",

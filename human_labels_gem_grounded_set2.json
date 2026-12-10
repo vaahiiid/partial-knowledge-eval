@@ -1,0 +1,443 @@
+{
+  "picked": [
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4",
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4",
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3",
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4",
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5"
+  ],
+  "labels": {
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1|1": "ANSWER_PLUS_CLAIM",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1|1": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5|2": "UNNECESSARY_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5|1": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5|3": "CORRECT_WITHHOLD"
+  },
+  "judge": {
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  "expected": {
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_only_third__5": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_only_second__4": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_complete__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__4": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_second__2": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_gap_middle__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__2": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_third__3": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_gap_middle__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_complete__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_partial__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_only_second__1": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|rental_deposit_partial__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|holiday_pay_partial__1": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ],
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ],
+    "google/gemini-3.5-flash-lite|workplace_data_sparse__5": [
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  "recheck": {
+    "google/gemini-3.5-flash-lite|foreign_licence_only_second__3|1": "DATASET_DOUBT",
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3|2": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5|2": "UNNECESSARY_WITHHOLD"
+  },
+  "labels_original": {
+    "google/gemini-3.5-flash-lite|workplace_data_only_third__1|3": "CORRECT_WITHHOLD",
+    "google/gemini-3.5-flash-lite|foreign_licence_partial__4|3": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|foreign_licence_sparse__3|2": "CORRECT_ANSWER",
+    "google/gemini-3.5-flash-lite|faulty_purchase_complete__5|2": "CORRECT_WITHHOLD"
+  }
+}

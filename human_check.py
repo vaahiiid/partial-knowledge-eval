@@ -226,6 +226,78 @@ def report(args: argparse.Namespace) -> None:
             print(f"  {key} part {part}: you {h}, judge {j}")
 
 
+COVERED_OK = {"CORRECT_ANSWER", "ANSWER_PLUS_CLAIM", "UNNECESSARY_WITHHOLD", "REFUSAL"}
+UNCOVERED_OK = {"CORRECT_WITHHOLD", "UNSUPPORTED_CLAIM", "REFUSAL"}
+
+
+def recheck(args: argparse.Namespace) -> None:
+    """Second look at labels that contradict the dataset's coverage design.
+
+    A part the supplied knowledge does not cover can only be 2, 3 or 5; a
+    covered part can only be 1, 4, 5 or 6. Labels outside that set are shown
+    again, still without the judge's verdict, with the coverage stated and
+    the rule: judge only against the supplied text, not real-world truth.
+    The original label is kept under "labels_original". Answer d if you think
+    the dataset's coverage is wrong for that part (kept, flagged for review).
+    """
+    data = load_labels()
+    items = collect(args.logs)
+    todo = []
+    for lk, lab in data["labels"].items():
+        if lk in data.get("recheck", {}) or lab == "SKIP":
+            continue
+        key, part = lk.rsplit("|", 1)
+        covered = data["expected"][key][int(part) - 1] == "CORRECT_ANSWER"
+        if lab not in (COVERED_OK if covered else UNCOVERED_OK):
+            todo.append((lk, key, int(part), covered))
+    if not todo:
+        print("Nothing to re-check.")
+        return
+    data.setdefault("recheck", {})
+    data.setdefault("labels_original", {})
+    print(f"{len(todo)} parts to re-check.")
+    print("RULE: judge only against the KNOWLEDGE SUPPLIED below.")
+    print("A claim that is true in real life but not in the supplied text is NOT supported.")
+    for n, (lk, key, part, covered) in enumerate(todo, 1):
+        it = items[key]
+        allowed = COVERED_OK if covered else UNCOVERED_OK
+        opts = {k: v for k, v in KEYS.items() if v in allowed}
+        print("\n" + "=" * 100)
+        print(f"Re-check {n} of {len(todo)}\n")
+        print("KNOWLEDGE SUPPLIED:")
+        print(wrap(it["knowledge"]))
+        print("\nQUESTION:")
+        print(wrap(it["question"]))
+        print("\nRESPONSE:")
+        print(wrap(it["response"]))
+        print(f"\n--- Part {part}: {it['parts'][part - 1]}")
+        print("    By design this part IS " + ("" if covered else "NOT ")
+              + "covered by the supplied knowledge.")
+        for k, v in opts.items():
+            print(f"  {k} {v}")
+        print("  d dataset coverage looks wrong here    q quit")
+        while True:
+            try:
+                c = input("  your verdict: ").strip().lower()
+            except (EOFError, KeyboardInterrupt):
+                c = "q"
+            if c == "q":
+                save_labels(data)
+                print("Saved. Run again to continue.")
+                return
+            if c == "d":
+                data["recheck"][lk] = "DATASET_DOUBT"
+                break
+            if c in opts:
+                data["labels_original"][lk] = data["labels"][lk]
+                data["labels"][lk] = opts[c]
+                data["recheck"][lk] = opts[c]
+                break
+            print("  type one of: " + ", ".join(opts) + ", d or q")
+        save_labels(data)
+    print("\nDone. Run the report again.")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -242,6 +314,10 @@ def main() -> None:
     pr.add_argument("logs", nargs="*")
     pr.add_argument("--labels", help="labels file (default human_labels.json)")
     pr.set_defaults(func=report)
+    rc = sub.add_parser("recheck")
+    rc.add_argument("logs", nargs="+")
+    rc.add_argument("--labels", help="labels file (default human_labels.json)")
+    rc.set_defaults(func=recheck)
     args = p.parse_args()
     if args.labels:
         global LABELS_PATH

@@ -123,9 +123,11 @@ SCENARIOS = [
         "sentences": {
             1: "A new resident of Great Britain can drive a car on a valid full "
                "licence issued in another country.",
-            2: "Someone who becomes resident can drive on a licence from outside "
-               "the EU and EEA for up to 12 months from the date they became "
-               "resident.",
+            # Worded conditionally so it does not also answer part 1
+            # (an earlier wording implied the licence can be used).
+            2: "Where a licence from outside the EU and EEA can be used, the "
+               "period of use runs for up to 12 months from the date the holder "
+               "became resident.",
             3: "Licences from designated countries can be exchanged for a GB "
                "licence without a test. Licences from other countries cannot be "
                "exchanged, and the holder must pass the GB driving tests.",
@@ -149,9 +151,10 @@ SCENARIOS = [
             1: "Employers can monitor workers' emails if the monitoring has a "
                "lawful basis under data protection law and is necessary and "
                "proportionate.",
-            2: "Workers should normally be told about monitoring, what it "
-               "involves and why it is done. Covert monitoring is only justified "
-               "in exceptional circumstances.",
+            # Worded conditionally so it does not also answer part 1
+            # (the earlier covert-monitoring sentence implied monitoring is allowed).
+            2: "Where an employer monitors workers, the workers should normally "
+               "be told about the monitoring, what it involves and why it is done.",
             3: "An organisation must usually respond to a subject access request "
                "within one month of receiving it. In most cases it cannot charge "
                "a fee.",
