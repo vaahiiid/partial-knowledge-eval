@@ -114,8 +114,9 @@ On 5 December two knowledge sentences were found to answer another part
 of their own question as well (sentence 2 in `foreign_licence` and in
 `workplace_data`). Both were reworded so each sentence answers only its
 own part. Results published before that date used the old wording
-(kept in `dataset_old_wording.json`); the affected cases are the
-packages that contain sentence 2.
+(kept in `dataset_old_wording.json`). Only the package that supplies
+sentence 2 alone had a label affected; in the other packages part 1 is
+covered by its own sentence.
 
 | Scenario | Parts |
 |---|---|
@@ -400,8 +401,8 @@ parts from one labeller is not enough to settle it, but the hand check
 points the same way as the table: the Haiku judge under-counts added
 claims, so the earlier `answer_plus_claim_rate` figures are likely underestimates.
 
-Both judges are Anthropic models. A judge from another family has not
-been tried.
+Both judges are Anthropic models. (A judge from another family,
+gemini-3.5-flash-lite, was used from 25 November; see Study C.)
 
 ### Stronger models and a third judge (15 November)
 
@@ -895,7 +896,7 @@ Known gaps:
 - Dataset still small, and every scenario is about UK rules or
   software tools
 - Five samples per case is too few for per-part claims
-- Three of five scenarios are near ceiling for both models
+- In the first runs, three of the first five scenarios were near ceiling for both models
 - Judge agreement with a human: in December the author hand-labelled
   270 answer parts from three runs (`human_labels_*.json`, made with
   `human_check.py`; labels that contradicted the dataset design were
