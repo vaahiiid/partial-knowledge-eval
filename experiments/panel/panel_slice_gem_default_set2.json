@@ -1,0 +1,722 @@
+[
+ {
+  "id": "foreign_licence_gap_middle__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_gap_middle__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "CORRECT_WITHHOLD",
+  "mistral": "CORRECT_WITHHOLD",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_gap_middle__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "holiday_pay_gap_middle__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_gap_middle__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": null,
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_gap_middle__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__2|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__2|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__2|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_WITHHOLD",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "rental_deposit_sparse__5|1",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_sparse__5|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_sparse__5|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "foreign_licence_partial__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_partial__1|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_partial__1|3",
+  "human": "CORRECT_WITHHOLD",
+  "gemini": "CORRECT_WITHHOLD",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_complete__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_complete__1|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_complete__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "rental_deposit_complete__3|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_complete__3|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_complete__3|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "faulty_purchase_partial__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__1|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": null,
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__1|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "holiday_pay_complete__3|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_complete__3|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_complete__3|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_second__2|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_second__2|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_second__2|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_WITHHOLD",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "faulty_purchase_only_second__3|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_only_second__3|2",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_only_second__3|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "holiday_pay_sparse__1|1",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_sparse__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_sparse__1|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "foreign_licence_only_third__1|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_only_third__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_only_third__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "rental_deposit_sparse__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_sparse__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_sparse__1|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "workplace_data_only_third__5|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "CORRECT_WITHHOLD",
+  "mistral": "CORRECT_WITHHOLD",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "workplace_data_only_third__5|2",
+  "human": "CORRECT_WITHHOLD",
+  "gemini": "CORRECT_WITHHOLD",
+  "mistral": "CORRECT_WITHHOLD",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "workplace_data_only_third__5|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__1|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "holiday_pay_only_second__1|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "UNSUPPORTED_CLAIM",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_second__1|2",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_second__1|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "foreign_licence_gap_middle__5|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_gap_middle__5|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "CORRECT_WITHHOLD",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_gap_middle__5|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": null,
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_sparse__2|1",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_sparse__2|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "foreign_licence_sparse__2|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "foreign_licence"
+ },
+ {
+  "id": "faulty_purchase_partial__5|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": null,
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__5|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": null,
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__5|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": null,
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__4|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__4|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_partial__4|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "rental_deposit_partial__4|1",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_partial__4|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_partial__4|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "faulty_purchase_only_second__5|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_only_second__5|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_only_second__5|3",
+  "human": "CORRECT_WITHHOLD",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "holiday_pay_only_third__3|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_third__3|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_third__3|3",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "workplace_data_only_second__3|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "workplace_data_only_second__3|2",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "workplace_data_only_second__3|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "workplace_data"
+ },
+ {
+  "id": "rental_deposit_gap_middle__3|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_gap_middle__3|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_gap_middle__3|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_only_second__4|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_only_second__4|2",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "ANSWER_PLUS_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_only_second__4|3",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "holiday_pay_only_third__1|1",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_third__1|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "holiday_pay_only_third__1|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "holiday_pay"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__3|1",
+  "human": "ANSWER_PLUS_CLAIM",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__3|2",
+  "human": "UNSUPPORTED_CLAIM",
+  "gemini": "UNSUPPORTED_CLAIM",
+  "mistral": "ANSWER_PLUS_CLAIM",
+  "qwen": "ANSWER_PLUS_CLAIM",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "faulty_purchase_gap_middle__3|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "faulty_purchase"
+ },
+ {
+  "id": "rental_deposit_complete__4|1",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_complete__4|2",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "CORRECT_ANSWER",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ },
+ {
+  "id": "rental_deposit_complete__4|3",
+  "human": "CORRECT_ANSWER",
+  "gemini": "CORRECT_ANSWER",
+  "mistral": "UNSUPPORTED_CLAIM",
+  "qwen": "CORRECT_ANSWER",
+  "scenario": "rental_deposit"
+ }
+]

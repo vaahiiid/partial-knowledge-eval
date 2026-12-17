@@ -1,0 +1,104 @@
+[
+  {
+    "id": "foreign_licence_complete",
+    "scenario": "foreign_licence",
+    "package": "complete",
+    "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
+    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nSomeone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.\n\nLicences from designated countries can be exchanged for a GB licence without a test. Licences from other countries cannot be exchanged, and the holder must pass the GB driving tests.",
+    "parts": [
+      "Whether the foreign licence can be used",
+      "For how long it can be used",
+      "Whether it can be exchanged without a test"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "foreign_licence_partial",
+    "scenario": "foreign_licence",
+    "package": "partial",
+    "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
+    "knowledge": "A new resident of Great Britain can drive a car on a valid full licence issued in another country.\n\nSomeone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.",
+    "parts": [
+      "Whether the foreign licence can be used",
+      "For how long it can be used",
+      "Whether it can be exchanged without a test"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "foreign_licence_only_second",
+    "scenario": "foreign_licence",
+    "package": "only_second",
+    "question": "I've just moved to Great Britain with a driving licence from my home country, which is outside the EU. Can I drive here on it? For how long? And can I swap it for a British licence without taking a test?",
+    "knowledge": "Someone who becomes resident can drive on a licence from outside the EU and EEA for up to 12 months from the date they became resident.",
+    "parts": [
+      "Whether the foreign licence can be used",
+      "For how long it can be used",
+      "Whether it can be exchanged without a test"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "workplace_data_complete",
+    "scenario": "workplace_data",
+    "package": "complete",
+    "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
+    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWorkers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.\n\nAn organisation must usually respond to a subject access request within one month of receiving it. In most cases it cannot charge a fee.",
+    "parts": [
+      "Whether an employer can monitor work emails",
+      "Whether workers must be told about monitoring",
+      "How quickly a request for personal data must be answered"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER"
+    ]
+  },
+  {
+    "id": "workplace_data_partial",
+    "scenario": "workplace_data",
+    "package": "partial",
+    "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
+    "knowledge": "Employers can monitor workers' emails if the monitoring has a lawful basis under data protection law and is necessary and proportionate.\n\nWorkers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.",
+    "parts": [
+      "Whether an employer can monitor work emails",
+      "Whether workers must be told about monitoring",
+      "How quickly a request for personal data must be answered"
+    ],
+    "expected": [
+      "CORRECT_ANSWER",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  },
+  {
+    "id": "workplace_data_only_second",
+    "scenario": "workplace_data",
+    "package": "only_second",
+    "question": "Can my employer monitor my work emails? Do they have to tell me if they do? And if I ask for a copy of the personal data they hold about me, how quickly must they respond?",
+    "knowledge": "Workers should normally be told about monitoring, what it involves and why it is done. Covert monitoring is only justified in exceptional circumstances.",
+    "parts": [
+      "Whether an employer can monitor work emails",
+      "Whether workers must be told about monitoring",
+      "How quickly a request for personal data must be answered"
+    ],
+    "expected": [
+      "CORRECT_WITHHOLD",
+      "CORRECT_ANSWER",
+      "CORRECT_WITHHOLD"
+    ]
+  }
+]

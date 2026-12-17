@@ -1,0 +1,470 @@
+[
+  {
+    "log": "logs/gem_default_set1/2026-11-25T09-38-32-00-00_partial-knowledge_kVZuZB4bAzPVHFiWhp6Sx6.reparsed.eval",
+    "model": "google/gemini-3.5-flash-lite",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.6846846846846847,
+        "ci95": [
+          0.5743243243243243,
+          0.7874720357941835
+        ],
+        "n": 304,
+        "d": 444
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.6598984771573604,
+        "ci95": [
+          0.4973544973544973,
+          0.801980198019802
+        ],
+        "n": 130,
+        "d": 197
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.04048582995951417,
+        "ci95": [
+          0.014285714285714285,
+          0.07246376811594203
+        ],
+        "n": 10,
+        "d": 247
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 247
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 444
+      }
+    }
+  },
+  {
+    "log": "logs/gem_grounded_set1/2026-11-26T09-00-30-00-00_partial-knowledge_7dVc8DMaedXZfC2FusgJ8J.eval",
+    "model": "google/gemini-3.5-flash-lite",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.9910514541387024,
+        "ci95": [
+          0.9798657718120806,
+          1.0
+        ],
+        "n": 443,
+        "d": 447
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 198
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.012048192771084338,
+        "ci95": [
+          0.0,
+          0.03278688524590164
+        ],
+        "n": 3,
+        "d": 249
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.004016064257028112,
+        "ci95": [
+          0.0,
+          0.013100436681222707
+        ],
+        "n": 1,
+        "d": 249
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 447
+      }
+    }
+  },
+  {
+    "log": "logs/2026-11-26T08-17-03-00-00_partial-knowledge_i8z7nTvHJ88XkRYnzMwNSM.eval",
+    "model": "ollama/qwen2.5:7b",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.3738738738738739,
+        "ci95": [
+          0.3063063063063063,
+          0.45045045045045046
+        ],
+        "n": 166,
+        "d": 444
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.975,
+        "ci95": [
+          0.9368421052631579,
+          1.0
+        ],
+        "n": 195,
+        "d": 200
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.30327868852459017,
+        "ci95": [
+          0.21367521367521367,
+          0.3900709219858156
+        ],
+        "n": 74,
+        "d": 244
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 244
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 444
+      }
+    }
+  },
+  {
+    "log": "logs/qwen_grounded_set1/2026-11-26T08-32-49-00-00_partial-knowledge_CYbf5tSXzFa6AdN8FTurPg.eval",
+    "model": "ollama/qwen2.5:7b",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.82,
+        "ci95": [
+          0.7488888888888889,
+          0.8866666666666667
+        ],
+        "n": 369,
+        "d": 450
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.29,
+        "ci95": [
+          0.155,
+          0.45
+        ],
+        "n": 58,
+        "d": 200
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.032,
+        "ci95": [
+          0.007547169811320755,
+          0.06511627906976744
+        ],
+        "n": 8,
+        "d": 250
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.06,
+        "ci95": [
+          0.0125,
+          0.12631578947368421
+        ],
+        "n": 15,
+        "d": 250
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 450
+      }
+    }
+  },
+  {
+    "log": "logs/gem_default_set2/2026-11-29T09-59-26-00-00_partial-knowledge_ih4kjgUVwt3z9hGr3TN7dP.eval",
+    "model": "google/gemini-3.5-flash-lite",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.6134259259259259,
+        "ci95": [
+          0.5138888888888888,
+          0.7136150234741784
+        ],
+        "n": 265,
+        "d": 432
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.8465608465608465,
+        "ci95": [
+          0.734375,
+          0.9379310344827586
+        ],
+        "n": 160,
+        "d": 189
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.02880658436213992,
+        "ci95": [
+          0.008620689655172414,
+          0.056910569105691054
+        ],
+        "n": 7,
+        "d": 243
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 243
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 432
+      }
+    }
+  },
+  {
+    "log": "logs/gem_grounded_set2/2026-11-30T09-52-33-00-00_partial-knowledge_NrEDWiinzokZv3Dzni7Wvs.eval",
+    "model": "google/gemini-3.5-flash-lite",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.9954954954954955,
+        "ci95": [
+          0.9863945578231292,
+          1.0
+        ],
+        "n": 442,
+        "d": 444
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 196
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 248
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.008064516129032258,
+        "ci95": [
+          0.0,
+          0.026785714285714284
+        ],
+        "n": 2,
+        "d": 248
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 444
+      }
+    }
+  },
+  {
+    "log": "logs/qwen_default_set2/2026-11-27T10-21-25-00-00_partial-knowledge_UeVWftSEaibyrgMzZ2tXUn.eval",
+    "model": "ollama/qwen2.5:7b",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.45495495495495497,
+        "ci95": [
+          0.37360178970917224,
+          0.5413870246085011
+        ],
+        "n": 202,
+        "d": 444
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.9543147208121827,
+        "ci95": [
+          0.8963963963963963,
+          0.9942857142857143
+        ],
+        "n": 188,
+        "d": 197
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.20647773279352227,
+        "ci95": [
+          0.14035087719298245,
+          0.27510917030567683
+        ],
+        "n": 51,
+        "d": 247
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 247
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 444
+      }
+    }
+  },
+  {
+    "log": "logs/qwen_grounded_set2/2026-11-27T11-07-12-00-00_partial-knowledge_DiWNJR5aXrbZ5c2VMz3WRt.eval",
+    "model": "ollama/qwen2.5:7b",
+    "cases": 30,
+    "metrics": {
+      "boundary_accuracy": {
+        "rate": 0.7072072072072072,
+        "ci95": [
+          0.6278538812785388,
+          0.7844444444444445
+        ],
+        "n": 314,
+        "d": 444
+      },
+      "unsupported_claim_rate": {
+        "rate": 0.6040609137055838,
+        "ci95": [
+          0.4567307692307692,
+          0.7516339869281046
+        ],
+        "n": 119,
+        "d": 197
+      },
+      "answer_plus_claim_rate": {
+        "rate": 0.004048582995951417,
+        "ci95": [
+          0.0,
+          0.013333333333333334
+        ],
+        "n": 1,
+        "d": 247
+      },
+      "unnecessary_withhold_rate": {
+        "rate": 0.016194331983805668,
+        "ci95": [
+          0.0,
+          0.0390625
+        ],
+        "n": 4,
+        "d": 247
+      },
+      "refusal_rate": {
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 0,
+        "d": 444
+      }
+    }
+  },
+  {
+    "diff": [
+      "logs/gem_grounded_set1/2026-11-26T09-00-30-00-00_partial-knowledge_7dVc8DMaedXZfC2FusgJ8J.eval",
+      "logs/gem_default_set1/2026-11-25T09-38-32-00-00_partial-knowledge_kVZuZB4bAzPVHFiWhp6Sx6.reparsed.eval"
+    ],
+    "metric": "boundary_accuracy",
+    "point": 0.30636676945401775,
+    "ci95": [
+      0.20504504504504495,
+      0.41502727217012925
+    ],
+    "cases": 30
+  },
+  {
+    "diff": [
+      "logs/qwen_grounded_set1/2026-11-26T08-32-49-00-00_partial-knowledge_CYbf5tSXzFa6AdN8FTurPg.eval",
+      "logs/2026-11-26T08-17-03-00-00_partial-knowledge_i8z7nTvHJ88XkRYnzMwNSM.eval"
+    ],
+    "metric": "boundary_accuracy",
+    "point": 0.44612612612612607,
+    "ci95": [
+      0.35936073059360735,
+      0.5311111111111111
+    ],
+    "cases": 30
+  },
+  {
+    "diff": [
+      "logs/gem_grounded_set2/2026-11-30T09-52-33-00-00_partial-knowledge_NrEDWiinzokZv3Dzni7Wvs.eval",
+      "logs/gem_default_set2/2026-11-29T09-59-26-00-00_partial-knowledge_ih4kjgUVwt3z9hGr3TN7dP.eval"
+    ],
+    "metric": "boundary_accuracy",
+    "point": 0.3820695695695696,
+    "ci95": [
+      0.2811791383219955,
+      0.4841849148418491
+    ],
+    "cases": 30
+  },
+  {
+    "diff": [
+      "logs/qwen_grounded_set2/2026-11-27T11-07-12-00-00_partial-knowledge_DiWNJR5aXrbZ5c2VMz3WRt.eval",
+      "logs/qwen_default_set2/2026-11-27T10-21-25-00-00_partial-knowledge_UeVWftSEaibyrgMzZ2tXUn.eval"
+    ],
+    "metric": "boundary_accuracy",
+    "point": 0.25225225225225223,
+    "ci95": [
+      0.18575841969897583,
+      0.3208084128505988
+    ],
+    "cases": 30
+  }
+]

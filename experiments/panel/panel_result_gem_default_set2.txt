@@ -1,0 +1,17 @@
+3 judges on 90 test cases hold 2.582 judges' worth of independent judgement. If each test case kept its verdicts and they were dealt out among the judges at random, the panel would hold 2.594 (95% range 2.529 to 2.618); within that range, so this does not show that the judges depend on each other.
+Against the expected verdicts of 90 test cases: best judge 0.856, majority 0.633, mean error correlation 0.319, Kish's effective number 1.831 of 3. On 9 of the 90 test cases that two or more judges judged, every judge was wrong.
+
+[ANSWER_PLUS_CLAIM] 3 judges on 10 test cases hold 1.692 judges' worth of independent judgement. If each test case kept its verdicts and they were dealt out among the judges at random, the panel would hold 1.693 (95% range 1.596 to 1.744); within that range, so this does not show that the judges depend on each other.
+Against the expected verdicts of 10 test cases: best judge 0.200, majority 0.100, mean error correlation 0.130, Kish's effective number 2.382 of 3. On 7 of the 10 test cases that two or more judges judged, every judge was wrong.
+
+[CORRECT_ANSWER] 3 judges on 40 test cases hold 1.646 judges' worth of independent judgement. If each test case kept its verdicts and they were dealt out among the judges at random, the panel would hold 1.649 (95% range 1.627 to 1.659); within that range, so this does not show that the judges depend on each other.
+Against the expected verdicts of 40 test cases: best judge 1.000, majority 0.925, mean error correlation -0.100, Kish's effective number 3.750 of 3. On 0 of the 40 test cases that two or more judges judged, every judge was wrong.
+The error correlation is defined for 1 of 3 pairs of judges, so read the accuracies and the test cases every judge got wrong before the Kish number.
+
+[CORRECT_WITHHOLD] 3 judges on 3 test cases hold 2.455 judges' worth of independent judgement. If each test case kept its verdicts and they were dealt out among the judges at random, the panel would hold 2.190 (95% range 1.653 to 2.455); within that range, so this does not show that the judges depend on each other.
+Against the expected verdicts of 3 test cases: best judge 0.667, majority 0.333, mean error correlation 0.500, Kish's effective number 1.500 of 3. On 1 of the 3 test cases that two or more judges judged, every judge was wrong.
+The error correlation is defined for 1 of 3 pairs of judges, so read the accuracies and the test cases every judge got wrong before the Kish number.
+
+[UNSUPPORTED_CLAIM] 3 judges on 37 test cases hold 2.578 judges' worth of independent judgement. If each test case kept its verdicts and they were dealt out among the judges at random, the panel would hold 2.714 (95% range 2.465 to 2.816); within that range, so this does not show that the judges depend on each other.
+Against the expected verdicts of 37 test cases: best judge 0.919, majority 0.486, mean error correlation -0.088, Kish's effective number 3.642 of 3. On 1 of the 37 test cases that two or more judges judged, every judge was wrong.
+The Kish number is above the number of judges, so read the accuracies and the test cases every judge got wrong before it.
