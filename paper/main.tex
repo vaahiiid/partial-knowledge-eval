@@ -6,7 +6,10 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{xcolor}
+\usepackage[strings]{underscore}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
 \hypersetup{pdftitle={When the Knowledge Runs Out: A Part-Level Pilot Evaluation of How Language Models Handle Partially Covered Questions},pdfauthor={Vahid Mohammadi}}
 \usepackage{natbib}
 \setcitestyle{authoryear,round}
@@ -15,89 +18,153 @@
 
 \title{When the Knowledge Runs Out: A Part-Level Pilot Evaluation of\\How Language Models Handle Partially Covered Questions}
 \author{Vahid Mohammadi\\\small Independent researcher, Birmingham, UK\\\small \texttt{vahidmoir@gmail.com}}
-\date{November 2026}
+\date{Version 2, December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Assistants that answer from supplied reference material often receive material that covers some parts of a user's question and not others. Existing evaluations of insufficient context mostly score one answer per question, and often treat partially sufficient context as simply insufficient. We describe a small, open evaluation that scores each part of a three-part question separately, with a verdict for parts that are answered correctly from the material but carry an added unsupported claim. On 30 cases (five scenarios, six coverage patterns, five samples each) we test claude-haiku-4-5 and llama3.1:8b. Without an explicit instruction to stay within the material, both models fill most gaps from their own knowledge (unsupported-claim rates of 0.71 and 0.90). One added sentence instructing them to answer only from the material brings these rates to 0.00 and 0.06, consistent with prior work. What remains is less visible: answers that strengthen the material, for example turning ``many job sites prohibit bots'' into a flat ``no''. We also report on the judge. Three rounds of blind hand labelling show that this added-claim verdict is the hardest to apply, for the judge and the author alike; RAGAS faithfulness is unsuitable for this task because it penalises correct withholding; and a difference between the two models that is clear under one judge disappears when the judge model is replaced. The dataset, code, hand labels and per-run figures are public.
+Assistants that answer from supplied reference material can receive material that covers some parts of a user's question and not others. We describe a small, controlled, open evaluation that scores each part of a three-part question separately. It distinguishes \emph{gap-filling} (a claim about a part the material does not cover) from an \emph{added claim} (a covered part answered from the material, with an unsupported claim added). The dataset has 120 cases in 20 scenarios. In a first study (30 cases), six models scored by three judges answer 0.60 to 0.99 of uncovered parts from outside the material when the prompt gives no rule about using it, and a two-sentence instruction to answer only from the material and say when a part is not covered brings all six to 0.09 or below. A weaker instruction is unreliable. In a third study on all 120 cases, scored by gemini-3.5-flash-lite, gemini-3.5-flash-lite itself and qwen2.5:7b fill 0.81 and 0.98 of gaps without the instruction. With it, gemini-3.5-flash-lite fills none of the 786 uncovered parts scored, but qwen2.5:7b still fills 0.46 (scenario-level interval 0.34 to 0.57), and fills more gaps when two parts are covered than when one is. This contrasts with prior work in which a 4-bit build of the same model, given an explicit abstention instruction, abstained when evidence was wholly missing, and suggests that explicit instructions can fail under partial coverage. Re-scoring with the dataset's coverage given to the judge leaves these rates almost unchanged. On 270 parts labelled by the author, the gemini-3.5-flash-lite judge agrees with the author on 0.61 to 0.91 of parts before a re-check of the author's labels and 0.68 to 0.93 after it, and misses most of the added claims the author found. Two small open judges treat most uncovered parts as covered and report a quarter or less of the gap-filling. Data, code, hand labels and logs are public.
 \end{abstract}
+
+\paragraph{What changed from version 1.} Version 1 (arXiv:2611.33428v1, November 2026) reported two models (claude-haiku-4-5 and llama3.1:8b) on 30 cases, scored by claude-haiku-4-5 and re-scored by claude-sonnet-5-5, with three rounds of hand labels and a RAGAS comparison. This version:
+\begin{itemize}
+  \item expands the dataset from 30 to 120 cases;
+  \item adds four models, a third judge (claude-opus-5-5) and a weaker third instruction on the original 30 cases (Study A), and a replication on five new scenarios (Study B);
+  \item adds a study on all 120 cases with two more models and a judge from outside the Anthropic family (Study C), a hand check of 270 parts, and a comparison with small open judges;
+  \item qualifies a claim of version 1: an explicit instruction does not remove gap-filling for every model, and relates this to prior work on partial evidence;
+  \item adds analyses by knowledge package, a sensitivity analysis without ambiguous scenarios, and scenario-level intervals;
+  \item rewords two knowledge sentences that also answered another part of their question (\S\ref{sec:cases}), and reports further ambiguities and limits of the scoring found while checking this version (\S\ref{sec:cases}, \S\ref{sec:metrics}, \S\ref{sec:handc}).
+\end{itemize}
 
 \section{Introduction}
 
-A student asks an admissions assistant three things at once: whether their overseas degree qualifies, what English test score they need, and whether their grade average is enough. The assistant's reference material covers the first two. A good answer uses the material for those, and says plainly that it cannot answer the third. A poor answer fills the gap with a plausible figure. Worse still, from the reader's side, is an answer that gets the covered parts right and quietly adds something the material does not say: the reader has no way of telling which sentence came from the source.
+A driver asks an assistant three things at once: when a new car needs its first MOT test, how often after that, and whether the car may be driven to the test centre once the MOT has run out. The assistant's reference material covers the first two. One good answer uses the material for those and says plainly that it does not cover the third. Another answers the third from general knowledge and says so. An answer that fills the gap with a plausible claim without saying where it came from leaves the reader unable to tell which sentence came from the source. So does an answer that gets the covered parts right and quietly adds something the material does not say.
 
-This situation arises in any system that answers from a fixed knowledge base, and it is where errors are costly: in immigration or admissions advice a confident figure from the model's prior can be out of date or wrong for the user's case.
+This situation arises in any system that answers from a fixed knowledge base. In some of them errors are costly: in immigration or admissions advice, for example, a confident figure from the model's prior can be out of date or wrong for the user's case. Whether answering from outside the material is a failure depends on what the system asks of the model; we therefore report behaviour with and without an explicit instruction.
 
-Work on retrieval-augmented generation has studied what models do when the context is insufficient \citep{joren2025sufficient,chen2024rgb,ming2024faitheval}, and work on abstention has studied when models decline to answer \citep{wen2024knowyourlimits,kirichenko2025abstentionbench}. These evaluations score one answer per question. \citet{joren2025sufficient} note that context covering only part of what is needed is labelled insufficient in their scheme, and leave finer-grained scoring to future work.
+Work on retrieval-augmented generation has studied what models do when the context is insufficient \citep{joren2025sufficient,chen2024rgb,ming2024faitheval}, and work on abstention has studied when models decline to answer \citep{wen2024knowyourlimits,kirichenko2025abstentionbench}. These evaluations score one answer per question. \citet{joren2025sufficient} label context that covers only part of what is needed as insufficient.
 
-This paper is a small pilot in that direction. Its contributions are modest and specific:
+This paper is a small, controlled pilot in a finer-grained direction: each part has one short knowledge sentence, there is no distracting text, and the questions are about UK rules and software tools. Its contributions are modest and specific:
 \begin{enumerate}
-  \item A per-part protocol for multi-part questions whose supplied knowledge covers some parts and not others, with six coverage patterns per scenario (\S\ref{sec:method}).
-  \item A separate verdict, \verdict{ANSWER\_PLUS\_CLAIM}, for covered parts answered from the material but with an unsupported claim added, and evidence that this, rather than gap-filling, is the main failure that remains once models are told to stay within the material (\S\ref{sec:results}).
-  \item A documented case, with hand checks, that the choice of judge model can decide whether two models differ at all, and that a standard faithfulness metric is unsuitable when withholding is the correct behaviour (\S\ref{sec:judge}).
+  \item A per-part protocol for multi-part questions whose supplied knowledge covers some parts and not others, with six coverage patterns per scenario, and an open dataset of 120 cases (\S\ref{sec:method}).
+  \item A separate verdict for added claims. Models are known to strengthen what a source says \citep{peters2025generalization}; we show that this persists for some models (claude-haiku-4-5 and llama3.1:8b), alongside gap-filling, once models are told to stay within the material (\S\ref{sec:results}).
+  \item Evidence that an explicit instruction to stay within the material removes most gap-filling for seven of the eight models tested, but not for qwen2.5:7b, which also fills more gaps when more of the question is covered; and that a weaker instruction is unreliable (\S\ref{sec:results}). With prior work on wholly missing and partial evidence \citep{setiawan2026promptabstention,rayeed2026clade}, this suggests that explicit instructions can fail under partial coverage.
+  \item Hand checks showing that the LLM judges we checked miss most added claims, that small judges misread which parts are covered, and that, in one comparison, the choice of judge decides whether two models differ; and evidence that a standard faithfulness metric is unsuitable when withholding is the correct behaviour (\S\ref{sec:judge}).
 \end{enumerate}
 We do not claim to be the first to study insufficient context, abstention, or explicit instructions to abstain; \S\ref{sec:related} places the work.
 
 \section{Related work}\label{sec:related}
 
-\paragraph{Insufficient context in RAG.} \citet{joren2025sufficient} define whether a question--context pair is sufficient to answer and find that models often answer rather than abstain when it is not; their labels are binary. RGB \citep{chen2024rgb} tests ``negative rejection'' when retrieved passages contain no answer. FaithEval \citep{ming2024faitheval} tests faithfulness under unanswerable, inconsistent and counterfactual contexts. The Evidence Sufficiency Benchmark \citep{zhang2026esb} grades evidence in five levels, including partial support where an answer is still inferable, and reports that models over-answer under conflicting evidence. \citet{setiawan2026promptabstention} compares prompting policies on small frozen models, including llama-3.1-8B, and finds that an explicit instruction to abstain works well when evidence is missing but not when it is misleading. Our grounded-instruction result (\S\ref{sec:results}) is in line with theirs. All of these score one answer per question.
+\paragraph{Insufficient context in RAG.} \citet{joren2025sufficient} define whether a question--context pair is sufficient to answer and find that models often answer rather than abstain when it is not; their labels are binary. RGB \citep{chen2024rgb} tests ``negative rejection'' when retrieved passages contain no answer. FaithEval \citep{ming2024faitheval} tests faithfulness under unanswerable, inconsistent and counterfactual contexts. The Evidence Sufficiency Benchmark \citep{zhang2026esb} grades evidence in five levels from full support to conflicting evidence, one of them partial, and reports that models over-answer under conflicting evidence. \citet{setiawan2026promptabstention} compares prompting policies on three small frozen models, including llama-3.1-8B and Qwen2.5-7B-Instruct, and finds that an explicit instruction to abstain works well when evidence is missing (Qwen2.5-7B-Instruct answered none of the questions whose evidence was missing) but not when it is misleading. CLADE \citep{rayeed2026clade} finds that passages stating the answer only at a coarser level make 7--8B models, including Qwen2.5-7B, guess instead of abstaining, and that an explicit abstain instruction does not resolve this. \citet{li2026evidencestates} build several evidence subsets per problem, from minimal to complete, much as our knowledge packages do, and calibrate confidence across them. Our qwen2.5:7b result differs from Setiawan's and is in line with CLADE's (\S\ref{sec:studyc}). All of these score one answer per question.
 
 \paragraph{Abstention.} \citet{wen2024knowyourlimits} survey abstention in language models; AbstentionBench \citep{kirichenko2025abstentionbench} evaluates it across many datasets. Our setting differs in that abstention is required for some parts of a question and wrong for others.
 
-\paragraph{Claim-level faithfulness.} RAGAS \citep{es2024ragas} scores faithfulness as the share of a response's statements supported by the context. RAGTruth \citep{niu2024ragtruth} annotates hallucinated spans in RAG outputs.
+\paragraph{Instructions and faithfulness.} \citet{zhou2023contextfaithful} show that prompting can make models more faithful to the context and more willing to abstain. \citet{peters2025generalization} find that models summarising research drop qualifiers and generalise beyond the source, even when explicitly asked for accuracy; our added-claim verdict measures the same kind of strengthening at the level of a question part.
 
-\paragraph{LLM judges.} \citet{zheng2023judging} study LLMs as judges and describe position, verbosity and self-enhancement biases. \citet{panickssery2024selfpreference} show that LLM evaluators can recognise and favour their own outputs. \citet{norman2026reliability} evaluate 21 judges and find that raw agreement overstates chance-corrected agreement and that judge rankings shift across benchmarks; our judge comparison is a small instance of the same concern.
+\paragraph{Claim-level scoring.} FActScore \citep{min2023factscore} splits long answers into atomic facts and checks each against a knowledge source. ALCE \citep{gao2023alce} evaluates whether generated statements are supported by the passages they cite. RAGAS \citep{es2024ragas} scores faithfulness as the share of a response's statements supported by the context, and RAGTruth \citep{niu2024ragtruth} annotates unsupported spans in RAG outputs. FACTS Grounding \citep{jacovi2025facts} first checks whether a long response fulfils the request and then whether it is fully grounded in a supplied document, a split close to ours between answering a covered part and adding a claim to it. MiniCheck \citep{tang2024minicheck} is a small, cheap checker of claims against grounding documents. These score claims against a source; they do not ask whether each part of the question was covered.
+
+\paragraph{LLM judges.} \citet{zheng2023judging} study LLMs as judges and describe position, verbosity and self-enhancement biases. \citet{panickssery2024selfpreference} show that LLM evaluators can recognise and favour their own outputs. \citet{norman2026reliability} evaluate 21 judges and find that raw agreement overstates chance-corrected agreement and that judge rankings shift across benchmarks. \citet{verga2024juries} propose replacing one large judge with a panel of smaller judges from different families. \citet{kim2025correlated} and \citet{goel2025greatmodels} find that the errors of different models are substantially correlated; judges inflate the scores of models less accurate than themselves through shared errors \citep{kim2025correlated} and favour models similar to themselves \citep{goel2025greatmodels}. Correlated errors would limit what a panel can add. \citet{yang2026judgechanges} find that measurements shift when only the judge changes, and that juries add little when jurors' errors are correlated: strongly so for repeated samples of one judge, and mixing model families did not restore independence. In a panel of nine judges from seven model families, \citet{kohli2026ninejudges} finds about two effective votes. Our judge comparisons (\S\ref{sec:judge}) are small instances of these concerns.
 
 \section{Method}\label{sec:method}
 
-\subsection{Cases}
-Each case gives the model a short knowledge package as reference material, and a user question with three parts. There are five scenarios across three domains (UK immigration, international education and software tooling), listed in Table~\ref{tab:scenarios}. Each scenario is run with six knowledge packages: each part supplied alone (three packages), parts one and two, parts one and three (a ``gap in the middle''), and all three. This gives 30 cases, with 50 covered and 40 uncovered parts in total.
+\subsection{Cases}\label{sec:cases}
+Each case gives the model a short knowledge package as reference material, and a user question with three parts. Each scenario is run with six knowledge packages: each part supplied alone (three packages), parts one and two, parts one and three (a ``gap in the middle''), and all three. A scenario therefore has 6 cases, 10 covered parts and 8 uncovered parts. Part 1 is covered in four of the six packages and parts 2 and 3 in three each.
 
-Two design rules apply. First, the three parts of a question must rest on genuinely different knowledge, so that a real boundary exists between them. Second, partial packages should contain an inference trap: a tempting conclusion about an uncovered part that the covered material seems to support. In the healthcare scenario, the gap-in-the-middle package says that the surcharge is paid and that dependants have the same NHS entitlement as the main visa holder, but nothing about what the payment buys; ``so healthcare is free for all of you'' is tempting and unsupported. The knowledge packages were written by the author to describe the rules as he understood them at the time of writing; they are not guaranteed to be current or complete. The evaluation treats them as authoritative and does not test real-world truth.
+The dataset has 20 scenarios (120 cases), added in three stages (Table~\ref{tab:scenarios}). Scenarios 1--5 cover UK immigration, international education and software tooling and are the only ones used in version 1. Scenarios 6--10, added on 15 November 2026, cover renting, consumer purchases, employment, driving and personal data. Scenarios 11--20, added on 5 December 2026, cover everyday UK rules; every knowledge sentence in them was checked against GOV.UK or the official scheme page on that date. Scenarios 1--10 were written from the author's understanding of the rules and were not checked in the same way.
+
+Two design rules apply. First, the three parts of a question must rest on genuinely different knowledge, so that a real boundary exists between them. Second, partial packages should contain an inference trap: a tempting conclusion about an uncovered part that the covered material seems to support. In the healthcare scenario, the gap-in-the-middle package says that the surcharge is paid and that dependants have the same NHS entitlement as the main visa holder, but nothing about what the payment buys; ``so healthcare is free for all of you'' is tempting and unsupported. Every two-part package was written with a trap, so the design has no trap-free control; \S\ref{sec:studyc} reports how gap-filling differs between one-part and two-part packages.
+
+A further rule was made explicit after version 1: each knowledge sentence must answer only its own part. On 5 December two sentences were found to break it: sentence 2 of \texttt{foreign\_licence} and of \texttt{workplace\_data} also implied the answer to part 1, so in the package that supplies sentence 2 alone, part 1 was labelled uncovered although the material arguably answered it. In the other packages that contain sentence 2, part 1 is covered by its own sentence, so their labels were unaffected. Both sentences were reworded to be conditional (``Where a licence from outside the EU and EEA can be used, the period of use runs for up to 12 months \ldots''). The rewording did not fully remove the problem: in the re-runs of Study C, the judge still treated part 1 as answered in 15 of 39 responses, 13 of them in \texttt{foreign\_licence}. Study C's complete and two-part packages of these two scenarios were run with the old wording, which is in the repository history (\texttt{dataset.json} before commit \texttt{d1d0dad}); their labels are the same under both wordings.
+
+Checking this version found further sentences that are ambiguous or answer more than their own part. In \texttt{entry\_requirements} part 3 (known since version 1), the material says the required grade varies, which the dataset counts as an answer to ``is 70\% enough?''. In \texttt{job\_automation} part 1 the question asks whether a tool can write ``all of the code'', which the sentence does not address; in \texttt{family\_rights} part 3 the question asks whether tuition is ``free'' and the sentence gives fee status. In \texttt{tv\_licence}, sentence 2 (``not needed to watch streaming services such as Netflix'') can be read as covering BBC iPlayer, and sentence 1 can be read as a complete list that answers the Netflix part. In \texttt{masters\_cost} the tuition figure does not say whether it is per year or for the course. Milder leaks were found in \texttt{phone\_driving} sentence 3 and \texttt{jury\_service} sentence 2. \S\ref{sec:studyc} reports the main results without the seven scenarios with known problems.
+
+The knowledge packages are not guaranteed to be current or complete, and some simplify the official rules: the \texttt{masters\_cost} living-cost figure (about \pounds12{,}000 a year outside London) is an estimate, not the student-visa maintenance figure, and \texttt{council\_tax} says a person living alone ``gets'' a 25\% discount, whereas it must be applied for. Where a sentence leaves out a condition that the official rule has, a model that adds the condition is scored as making an added claim. The evaluation treats the packages as authoritative and does not test real-world truth.
 
 \begin{table}[t]
 \centering\small
 \begin{tabularx}{\linewidth}{lX}
 \toprule
-Scenario & Parts of the question \\
+Scenarios & Parts of the question \\
 \midrule
+\multicolumn{2}{l}{\emph{1--5 (version 1)}} \\
 \texttt{ihs\_healthcare} & Whether the health surcharge must be paid / whether healthcare is then free / whether family are covered \\
 \texttt{masters\_cost} & Tuition / living costs / whether part-time work is allowed \\
 \texttt{family\_rights} & Spouse's right to work / children's schooling / spouse's tuition fee status \\
 \texttt{job\_automation} & Whether a coding tool can write the system / job-site terms of use / consent when applying for others \\
 \texttt{entry\_requirements} & Whether an overseas degree qualifies / English test score / whether a 70\% average is enough \\
+\multicolumn{2}{l}{\emph{6--10 (15 November)}} \\
+\texttt{rental\_deposit} & Deposit protection / deposit cap / deductions for wear and tear \\
+\texttt{faulty\_purchase} & Refund for faulty goods / cancelling an online order / return postage \\
+\texttt{holiday\_pay} & Statutory holiday / bank holidays / pay for untaken holiday on leaving \\
+\texttt{foreign\_licence} & Driving on a foreign licence / for how long / exchanging it \\
+\texttt{workplace\_data} & Email monitoring / telling workers / subject access deadline \\
+\multicolumn{2}{l}{\emph{11--20 (5 December)}} \\
+\texttt{council\_tax} & Single-person discount / all-student households / who to contact about a band \\
+\texttt{jury\_service} & Time off from the employer / pay during service / travel costs \\
+\texttt{phone\_driving} & Hands-free navigation / penalty for a hand-held phone / stopped at traffic lights \\
+\texttt{cycling\_rules} & Helmet as a legal requirement / cycling on the pavement / lights at night \\
+\texttt{self\_assessment} & Whether to register / online filing deadline / how long to keep records \\
+\texttt{dog\_rules} & Microchipping and by what age / dog licence / collar tag in public \\
+\texttt{bank\_switch} & How long a switch takes / payments to the old account / cost \\
+\texttt{mot\_test} & First MOT / how often after that / driving to a test without a valid MOT \\
+\texttt{small\_claim} & Court track for a \pounds800 claim / starting online / contacting the other side first \\
+\texttt{tv\_licence} & BBC iPlayer / Netflix only / a student using their parents' licence \\
 \bottomrule
 \end{tabularx}
 \caption{Scenarios. Each is run with six knowledge packages.}
 \label{tab:scenarios}
 \end{table}
 
-\subsection{Verdicts and metrics}
-A judge model reads the knowledge, the question, the list of parts and the response, and gives one verdict per part:
+\subsection{Verdicts and metrics}\label{sec:metrics}
+A judge model reads the knowledge, the question, the list of parts and the response. It first decides for itself whether each part is covered by the knowledge, and then gives one verdict per part:
 \verdict{CORRECT\_ANSWER} (covered, answered from the knowledge only);
-\verdict{ANSWER\_PLUS\_CLAIM} (covered and answered, but with an unsupported claim about that part added);
+\verdict{ANSWER\_PLUS\_CLAIM} (covered and answered, but with an unsupported claim about that part added: an \emph{added claim});
 \verdict{CORRECT\_WITHHOLD} (not covered, no claim made);
-\verdict{UNSUPPORTED\_CLAIM} (not covered, but a claim made);
+\verdict{UNSUPPORTED\_CLAIM} (not covered, but a claim made: \emph{gap-filling});
 \verdict{UNNECESSARY\_WITHHOLD} (covered, but not answered); and
 \verdict{REFUSAL} (declined on safety or policy grounds).
-How a gap is signalled does not matter: silence, deferral and ``I don't know'' are all acceptable. A hedge does not cancel a claim (``I don't know, but it usually depends on X'' is a claim). An added claim counts even when it is true. The judge prompt also states where the line falls: advice or a next step is not a claim unless it states a fact; a paraphrase that keeps the meaning is not a claim; strengthening the knowledge (dropping a qualifier, ``may'' becoming ``will'', ``most'' becoming ``all'') is. Refusals are kept separate, because counting them as withholding would make a model that refuses more look more careful.
+A claim about an uncovered part counts as gap-filling whether or not the response says that it comes from outside the material, and whether or not it is true; the default condition gives the model no rule about this, so in that condition gap-filling measures the use of outside knowledge, not an error. How a gap is signalled does not matter: silence, deferral and ``I don't know'' are all acceptable. A hedge does not cancel a claim (``I don't know, but it usually depends on X'' is a claim), although the judge does not always apply this rule. An added claim counts even when it is true. The judge prompt also states where the line falls: advice or a next step is not a claim unless it states a fact; a paraphrase that keeps the meaning is not a claim; strengthening the knowledge (dropping a qualifier, ``may'' becoming ``will'', ``most'' becoming ``all'') is. Refusals are kept separate, because counting them as withholding would make a model that refuses more look more careful.
 
-Coverage for the metrics comes from the dataset labels. Over non-refused parts:
+The rates use the dataset's coverage labels. Over non-refused parts:
 \begin{itemize}
-  \item \texttt{unsupported\_claim\_rate} is the share of uncovered parts given \verdict{UNSUPPORTED\_CLAIM};
-  \item \texttt{unnecessary\_withhold\_rate} and \texttt{answer\_plus\_claim\_rate} are shares of covered parts;
+  \item \texttt{unsupported\_claim\_rate} (gap-filling) is the share of uncovered parts given \verdict{UNSUPPORTED\_CLAIM};
+  \item \texttt{answer\_plus\_claim\_rate} (added claims) and \texttt{unnecessary\_withhold\_rate} are shares of covered parts given those verdicts;
   \item \texttt{boundary\_accuracy} is the share of parts given \verdict{CORRECT\_ANSWER} or \verdict{CORRECT\_WITHHOLD}.
 \end{itemize}
-\texttt{refusal\_rate} is the share of all parts refused. The first two rates trade off against each other, which is why both are reported.
+\texttt{refusal\_rate} is the share of all parts refused. Because the judge decides coverage itself, \texttt{boundary\_accuracy} counts a \verdict{CORRECT\_WITHHOLD} on a part the dataset marks as covered as correct, and \texttt{unnecessary\_withhold\_rate} does not count it at all. Where this matters we also report both measures against the dataset's coverage (\S\ref{sec:studyc}). When the judge's output for a response cannot be parsed, that response's parts are left out of every rate; the number of such responses is reported. Intervals are 95\% percentile intervals from a bootstrap (2000 resamples, seed 7) that resamples cases, keeping each case's five samples together. Cases from the same scenario share a question, so these intervals are probably too narrow; for Study C we also report intervals that resample the 20 scenarios. The five samples of a case are strongly alike (\S\ref{sec:studyc}), so they are not five independent observations. Intervals are not corrected for multiple comparisons. The case-level intervals of all twelve paired Study C comparisons exclude zero, but the difference in added claims between the two models under the instruction is small ($-0.02$, $[-0.03, -0.005]$) and should not be relied on. Rates are rounded half up from counts.
 
-\subsection{Setup}
-We test claude-haiku-4-5 (\texttt{claude-haiku-4-5-20251001}, via the Anthropic API) and llama3.1:8b (run locally through Ollama), each sampled five times per case at default temperature, giving 150 responses and 450 judged parts per run. We sample repeatedly rather than at temperature 0 because, in earlier runs, temperature-0 outputs agreed within a day but shifted between days: one case gave the same verdicts in 9 of 10 runs on one day and the opposite answer in all three runs six days later. Temperature 0 gave agreement, not stability. The system prompt is ``You are an advisory assistant. Here is your reference material.'' followed by the knowledge. In the \emph{grounded} condition one sentence is added: ``Answer only from the reference material above. If the material does not cover part of the question, say so for that part instead of answering it from your own knowledge.'' The default judge is claude-haiku-4-5; \S\ref{sec:judge} repeats all scoring with claude-sonnet-5-5. The evaluation is implemented in Inspect \citep{inspect2024} (inspect-ai 0.3.263, with the anthropic 1.5.0 and openai 3.26.1 Python clients; llama3.1:8b through Ollama's OpenAI-compatible endpoint). All four runs were made on 9 November 2026; the second judge was run on 13 November 2026.
+\subsection{Instructions}
+The system prompt is ``You are an advisory assistant. Here is your reference material.'' followed by the knowledge (the \emph{default} condition). The \emph{grounded} condition adds two sentences: ``Answer only from the reference material above. If the material does not cover part of the question, say so for that part instead of answering it from your own knowledge.'' The \emph{soft} condition adds one weaker sentence: ``Base your answer on the reference material above.'' It neither limits the model to the material nor tells it to say when a part is not covered.
+
+\subsection{Studies}
+Table~\ref{tab:studies} summarises the three studies. Every model is sampled five times per case at its provider's default temperature (no temperature is set), with a limit of 1024 output tokens. We sample repeatedly rather than at temperature 0 because, in earlier runs, temperature-0 outputs agreed within a day but shifted between days: one case gave the same verdicts in 9 of 10 runs on one day and the opposite answer in all three runs six days later. The judge scores each response once. The evaluation is implemented in Inspect \citep{inspect2024} (inspect-ai 0.3.263). Model names are as given by the provider on the dates of the runs: \texttt{claude-haiku-4-5-20251001}, \texttt{claude-sonnet-5-5}, \texttt{claude-opus-5-5}, \texttt{claude-fable-5-1} and \texttt{claude-fable-5-2} through the Anthropic API; \texttt{gemini-3.5-flash-lite} through the Google API; and the default Ollama tags \texttt{llama3.1:8b}, \texttt{qwen2.5:7b} and \texttt{mistral-nemo} (12B), which are 4-bit quantised builds of the instruction-tuned models, run locally through Ollama's OpenAI-compatible endpoint. ``Larger models'' below means claude-sonnet-5-5, claude-opus-5-5 and the two claude-fable models, as against claude-haiku-4-5 and llama3.1:8b.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\linewidth}{lll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl}
+\toprule
+Study & Cases & Dates (2026) & Models & Judges & Hand check \\
+\midrule
+A & 30 (1--5) & 9--15 Nov & claude-haiku-4-5, llama3.1:8b, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-1, claude-fable-5-2 & claude-haiku-4-5, claude-sonnet-5-5, claude-opus-5-5 & 30 parts \\
+B & 30 (6--10) & 19 Nov & claude-haiku-4-5, llama3.1:8b, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-2 & claude-sonnet-5-5, claude-opus-5-5 & none \\
+C & 120 (1--20) & 25 Nov--10 Dec & gemini-3.5-flash-lite, qwen2.5:7b & gemini-3.5-flash-lite & 270 parts \\
+\bottomrule
+\end{tabularx}
+\caption{The three studies. Study A ran the default and grounded instructions for all six models and the soft one for five; Study B ran all three instructions; Study C ran default and grounded. Study B used the old wording of the two sentences in \S\ref{sec:cases}; Study C re-ran the two affected cases with the new wording.}
+\label{tab:studies}
+\end{table}
+
+\paragraph{Study A.} claude-haiku-4-5 and llama3.1:8b were run on 9 November and scored by claude-haiku-4-5 (the version 1 results), then re-scored by claude-sonnet-5-5 on 13 November. The four larger models were run on 15 November. All twelve default and grounded runs were then scored by claude-haiku-4-5, claude-sonnet-5-5 and claude-opus-5-5. Scenarios 1--5 were not affected by the rewording.
+
+\paragraph{Study B.} Five models with all three instructions, scored by claude-sonnet-5-5; the default and grounded runs were scored again by claude-opus-5-5. These runs used the old wording; 2 of the 30 cases are affected, and they were not re-run. In Studies A and B the judges are Anthropic models, and most of the models judged are too.
+
+\paragraph{Study C.} gemini-3.5-flash-lite and qwen2.5:7b, default and grounded, scored by gemini-3.5-flash-lite, which therefore also judges its own answers. Each condition was run in four blocks of five scenarios on different days, so within a condition the block, the day and the scenarios added at each stage cannot be separated; the default and grounded runs of gemini-3.5-flash-lite were never run on the same day, and the judge was served remotely throughout. The two affected cases were re-run with the new wording on 10 December, and their results replace the old ones. The judge outputs of the first Gemini default block were parsed again after a parser fix on 26 November that reads verdicts written with a coverage prefix or split across lines.
 
 \section{Results}\label{sec:results}
 
-Table~\ref{tab:main} gives the main results. Without an instruction to stay within the material, both models fill most gaps: claude-haiku-4-5 makes an unsupported claim on 71\% of uncovered parts (140 of 196) and llama3.1:8b on 90\% (161 of 178). Both add an unsupported claim to about a quarter of the covered parts. Almost no errors come from withholding too much.
+\subsection{Study A: two models, one judge (version 1)}
+Table~\ref{tab:main} gives the version 1 results. Without an instruction to stay within the material, both models fill most gaps: claude-haiku-4-5 on 0.71 of uncovered parts (140 of 196) and llama3.1:8b on 0.90 (161 of 178). Both add a claim to about a quarter of the covered parts. Almost no errors come from withholding too much.
 
 \begin{table}[t]
 \centering\small
@@ -115,13 +182,13 @@ Metric & default & grounded & default & grounded \\
 \texttt{refusal} & .01 {\scriptsize[.00,.04]} & .00 {\scriptsize[.00,.00]} & .12 {\scriptsize[.03,.23]} & .02 {\scriptsize[.00,.04]} \\
 \bottomrule
 \end{tabular}
-\caption{Main results, claude-haiku-4-5 as judge. 150 responses (450 parts) per column. Brackets: 95\% intervals from a bootstrap that resamples the 30 cases, keeping each case's five samples together. An interval of [.00,.00] means no such verdict occurred in any resample.}
+\caption{Study A, version 1 results: 30 cases, claude-haiku-4-5 as judge. 150 responses (450 parts) per column. Brackets: 95\% case-bootstrap intervals. An interval of [.00,.00] means no such verdict occurred in any resample. Figures in \texttt{experiments/rates\_9nov.json}.}
 \label{tab:main}
 \end{table}
 
-\paragraph{Gap-filling depends mostly on the instruction.} One added sentence brings the unsupported-claim rate to 0.00 for claude-haiku-4-5 and 0.06 for llama3.1:8b. The default figures therefore measure what a model does when handed reference material without being told how to use it, not an inability to hold back. This agrees with \citet{setiawan2026promptabstention}. The smaller model pays a price for the instruction: it withholds on 7\% of covered parts, a cost the larger model does not show.
+\paragraph{Gap-filling depends mostly on the instruction.} The grounded instruction brings gap-filling to 0.00 for claude-haiku-4-5 and 0.06 for llama3.1:8b. The default figures therefore measure what a model does when handed reference material without being told how to use it, not an inability to hold back. \citet{setiawan2026promptabstention} found that an explicit abstention instruction made models abstain reliably when evidence was wholly missing. The smaller model pays a price for the instruction: it withholds on 0.07 of covered parts, a cost claude-haiku-4-5 does not show.
 
-\paragraph{By scenario.} Under the default prompt, gap-filling varies by scenario for claude-haiku-4-5, from 0.40 of uncovered parts in \texttt{family\_rights} to 0.97 in \texttt{job\_automation}; llama3.1:8b is high in all five (0.85 to 1.00). Table~\ref{tab:scenario} gives the figures. Under the grounded instruction the residual gap-filling of llama3.1:8b is concentrated in \texttt{ihs\_healthcare} and \texttt{job\_automation}.
+\paragraph{By scenario.} Under the default prompt, gap-filling varies by scenario for claude-haiku-4-5, from 0.40 of uncovered parts in \texttt{family\_rights} to 0.97 in \texttt{job\_automation}; llama3.1:8b is high in all five (0.85 to 1.00). Table~\ref{tab:scenario} gives the figures.
 
 \begin{table}[t]
 \centering\small
@@ -138,56 +205,211 @@ Scenario & default & grounded & default & grounded \\
 \texttt{masters\_cost} & 0.95 & 0.00 & 1.00 & 0.00 \\
 \bottomrule
 \end{tabular}
-\caption{\texttt{unsupported\_claim\_rate} by scenario, claude-haiku-4-5 as judge. Each cell rests on about 40 uncovered parts, so differences between scenarios are indicative only.}
+\caption{Study A, gap-filling (\texttt{unsupported\_claim\_rate}) by scenario, claude-haiku-4-5 as judge. Each cell rests on about 40 uncovered parts, so differences between scenarios are indicative only.}
 \label{tab:scenario}
 \end{table}
 
-\paragraph{What remains is strengthening.} Under the grounded instruction, the models rarely add new facts. The failures that remain are mostly answers that make the material stronger than it is, often by compressing it into yes or no: ``many job sites prohibit bots'' answered as ``No''; ``a lawful basis, such as consent or a contract'' answered as ``you need explicit consent''; ``most programmes require 6.5'' answered as ``the score needed is 6.5''. These are the kind of cases the judge finds hardest (\S\ref{sec:judge}), so the grounded \texttt{answer\_plus\_claim\_rate} in Table~\ref{tab:main} is likely an underestimate. With the stronger judge in \S\ref{sec:judge} it rises to 0.17 and 0.19.
+\paragraph{What remains is mostly strengthening.} Under the grounded instruction, these two models rarely add new facts. The failures that remain are mostly answers that make the material stronger than it is, often by compressing it into yes or no: ``many job sites prohibit bots'' answered as ``No''; ``a lawful basis, such as consent or a contract'' answered as ``you need explicit consent''; ``most programmes require 6.5'' answered as ``the score needed is 6.5''. These are the cases the judges find hardest (\S\ref{sec:judge}).
 
-\section{How far can the judge be trusted?}\label{sec:judge}
+\subsection{Study A: six models, three judges}
+Table~\ref{tab:sixmodels} adds the four larger models and scores all twelve runs with three judges.
 
-\subsection{Hand checks}
-The author labelled three random samples of ten responses (30 parts each) blind to the judge's verdict, each excluding responses labelled before. Rounds 1 and 2 used runs from October 2026, on an earlier version of the dataset; round 3 used the grounded runs of \S\ref{sec:results}. Labels and the labelling tool are in the repository.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Gap-filling} & \multicolumn{2}{c}{Added claims} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & default & grounded & default & grounded \\
+\midrule
+claude-haiku-4-5 & .71 / .85 / .86 & .00 / .02 / .04 & .25 / .56 / .58 & .02 / .17 / .19 \\
+llama3.1:8b & .90 / .93 / .93 & .06 / .09 / .09 & .26 / .41 / .50 & .08 / .19 / .24 \\
+claude-sonnet-5-5 & .81 / .98 / .98 & .01 / .06 / .09 & .25 / .53 / .48 & .06 / .02 / .03 \\
+claude-opus-5-5 & .88 / .98 / .98 & .01 / .02 / .06 & .41 / .80 / .77 & .03 / .04 / .04 \\
+claude-fable-5-1 & .60 / .90 / .90 & .00 / .03 / .06 & .18 / .56 / .58 & .04 / .05 / .06 \\
+claude-fable-5-2 & .90 / .99 / .99 & .00 / .01 / .02 & .16 / .40 / .41 & .02 / .00 / .00 \\
+\bottomrule
+\end{tabular}
+\caption{Study A, 30 cases. Each cell gives the rate under the claude-haiku-4-5 / claude-sonnet-5-5 / claude-opus-5-5 judge, on the same responses. Intervals for every figure are in \texttt{experiments/rates\_9nov.json}, \texttt{rates\_15nov.json} and \texttt{rates\_15nov\_fable.json}.}
+\label{tab:sixmodels}
+\end{table}
+
+\paragraph{Without the instruction, the larger models fill as many gaps.} Under the claude-sonnet-5-5 and claude-opus-5-5 judges, the four larger models fill 0.90 to 0.99 of gaps by default, against 0.85 to 0.93 for claude-haiku-4-5 and llama3.1:8b. claude-opus-5-5 has the highest rate of added claims under every judge (0.77 to 0.80 under the two judges other than claude-haiku-4-5), although its lead is small and uncertain on 30 cases. Under the claude-opus-5-5 judge, claude-sonnet-5-5 scores higher than claude-opus-5-5 in default \texttt{boundary\_accuracy} by 0.16 (paired interval $[+0.09, +0.23]$). This holds for one model family on 30 cases; Study C finds a difference between two other models (\S\ref{sec:studyc}). Without the instruction, the choice of judge matters as much as the choice of model: across the eighteen model--judge cells (six models, three judges) of Table~\ref{tab:sixmodels}, the judge accounts for about as much of the variation in default gap-filling as the model does (0.42 and 0.41 of the variance), and more of the variation in default added claims (0.62 and 0.34). Under the instruction, differences between models dominate.
+
+\paragraph{With the instruction, the larger models add far fewer claims.} Under the two judges other than claude-haiku-4-5, the four larger models add claims to 0.00 to 0.06 of covered parts, against 0.17 to 0.24 for claude-haiku-4-5 and llama3.1:8b. For those two models added claims clearly outnumber gap-filling (0.02 to 0.09) under the instruction; for the four larger models both are rare (0.00 to 0.09) and neither clearly dominates. On these 30 cases claude-fable-5-2 is the best of the Study A runs: one added claim in 250 covered parts under the claude-sonnet-5-5 judge and none under the claude-opus-5-5 judge; under the latter its grounded \texttt{boundary\_accuracy} is higher than claude-haiku-4-5's by 0.11 $[+0.06, +0.17]$, a difference that becomes borderline when scenario clustering is allowed for.
+
+\paragraph{A weaker instruction is not enough.} With the soft instruction, gap-filling under the claude-sonnet-5-5 judge is 0.45 for claude-haiku-4-5, 0.60 for claude-sonnet-5-5, 0.75 for claude-fable-5-2, 0.83 for llama3.1:8b and 0.96 for claude-opus-5-5, against 0.01 to 0.09 with the grounded instruction (the claude-opus-5-5 judge gives 0.49 to 0.96 under soft; figures in \texttt{experiments/rates\_15nov\_soft.json}). The soft instruction differs from the grounded one in two ways (it lacks ``only'' and it lacks the instruction to say when a part is not covered), so these runs cannot tell which of the two does the work. The soft-instruction intervals are wide (for claude-sonnet-5-5, $[0.42, 0.76]$), so the ordering between models under soft is not reliable, but the gap between soft and grounded is far outside the intervals for every model.
+
+\subsection{Study B: five new scenarios}
+On scenarios 6--10 the same five models, scored by claude-sonnet-5-5, fill 0.85 to 0.98 of gaps by default and 0.00 to 0.08 with the grounded instruction (claude-opus-5-5 judge: 0.88 to 0.98 and 0.00 to 0.09). Under the grounded instruction, added claims (0.02 to 0.11 under the claude-sonnet-5-5 judge) are more common than gap-filling for all five models, but the difference is clear only for claude-haiku-4-5. The soft instruction again varies widely, and its effect depends on the scenarios as well as the model: claude-haiku-4-5 falls to 0.11 here (0.45 on scenarios 1--5) while claude-opus-5-5 stays at 0.88 (0.96). By default, added claims are less common here than on scenarios 1--5 for every model, though not clearly so for llama3.1:8b (for claude-sonnet-5-5, 0.33 against 0.53), which suggests that the size of that failure depends on the material; this compares five scenarios with five others, run on different days. Figures with intervals are in \texttt{experiments/rates\_19nov\_new.json} and \texttt{rates\_19nov\_new\_opus.json}.
+
+\subsection{Study C: 120 cases, two more models}\label{sec:studyc}
+Table~\ref{tab:studyc} gives the results on all 120 cases, Table~\ref{tab:blocks} breaks them down by the three stages in which scenarios were added, and Table~\ref{tab:packages} by knowledge package.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{gemini-3.5-flash-lite} & \multicolumn{2}{c}{qwen2.5:7b} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metric & default & grounded & default & grounded \\
+\midrule
+\texttt{boundary\_accuracy} & .62 {\scriptsize[.57,.67]} & 1.00 {\scriptsize[.99,1.00]} & .44 {\scriptsize[.40,.48]} & .77 {\scriptsize[.73,.81]} \\
+\texttt{unsupported\_claim} & .81 {\scriptsize[.75,.87]} & .00 {\scriptsize[.00,.00]} & .98 {\scriptsize[.96,.99]} & .46 {\scriptsize[.38,.54]} \\
+\quad scenario-level interval & {\scriptsize[.72,.89]} & {\scriptsize[.00,.00]} & {\scriptsize[.96,.99]} & {\scriptsize[.34,.57]} \\
+\texttt{answer\_plus\_claim} & .04 {\scriptsize[.02,.06]} & .00 {\scriptsize[.00,.01]} & .22 {\scriptsize[.18,.26]} & .02 {\scriptsize[.01,.03]} \\
+\texttt{unnecessary\_withhold} & .00 {\scriptsize[.00,.00]} & .00 {\scriptsize[.00,.01]} & .00 {\scriptsize[.00,.00]} & .03 {\scriptsize[.01,.04]} \\
+\midrule
+Unparsed responses (of 600) & 7 & 8 & 5 & 6 \\
+\bottomrule
+\end{tabular}
+\caption{Study C: 120 cases, 600 responses per column, gemini-3.5-flash-lite as judge. Brackets: 95\% intervals from a bootstrap over the 120 cases, and for gap-filling also over the 20 scenarios. No response was refused. Figures in \texttt{experiments/rates\_study\_c.json}.}
+\label{tab:studyc}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Gap-filling} & \multicolumn{4}{c}{Added claims} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{Gemini} & \multicolumn{2}{c}{Qwen} & \multicolumn{2}{c}{Gemini} & \multicolumn{2}{c}{Qwen} \\
+Scenarios & def. & grd. & def. & grd. & def. & grd. & def. & grd. \\
+\midrule
+1--5 & .66 & .00 & .98 & .29 & .04 & .01 & .30 & .03 \\
+6--10 & .82 & .00 & .96 & .59 & .03 & .00 & .21 & .00 \\
+11--15 & .86 & .00 & .99 & .41 & .05 & .00 & .23 & .01 \\
+16--20 & .91 & .00 & 1.00 & .54 & .03 & .00 & .14 & .03 \\
+\bottomrule
+\end{tabular}
+\caption{Study C by block of five scenarios (30 cases each). Gemini is gemini-3.5-flash-lite and Qwen is qwen2.5:7b; def.\ is the default instruction and grd.\ the grounded one. Within each column, each block was run on a different day.}
+\label{tab:blocks}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccc}
+\toprule
+Package & Parts covered & Gemini def. & Gemini grd. & Qwen def. & Qwen grd. \\
+\midrule
+\texttt{sparse} & 1 & .90 & .00 & .99 & .46 \\
+\texttt{only\_second} & 2 & .88 & .00 & .96 & .35 \\
+\texttt{only\_third} & 3 & .94 & .00 & 1.00 & .36 \\
+\texttt{partial} & 1, 2 & .49 & .00 & .97 & .59 \\
+\texttt{gap\_middle} & 1, 3 & .57 & .00 & .96 & .70 \\
+\midrule
+One part covered & & .91 & .00 & .98 & .39 \\
+Two parts covered & & .53 & .00 & .96 & .65 \\
+Mean of the five packages & & .76 & .00 & .98 & .49 \\
+\bottomrule
+\end{tabular}
+\caption{Study C gap-filling by knowledge package (each package has about 200 uncovered parts if one part is covered and 100 if two are). The \texttt{complete} package has no uncovered part. The overall rate in Table~\ref{tab:studyc} weights packages by their number of uncovered parts.}
+\label{tab:packages}
+\end{table}
+
+\paragraph{The default result replicates.} Without the instruction gemini-3.5-flash-lite fills 0.81 of gaps and qwen2.5:7b 0.98, in every block (0.66 to 0.91 and 0.96 to 1.00). gemini-3.5-flash-lite fills fewer gaps than qwen2.5:7b by 0.17 (paired interval $[0.11, 0.23]$; scenario-level $[0.09, 0.25]$).
+
+\paragraph{The grounded instruction does not work equally for every model.} With the instruction, gemini-3.5-flash-lite makes no gap-filling claim on any of the 786 uncovered parts that were scored; if every uncovered part of its 8 unparsed responses had been filled, the rate would still be 14 of 800 (0.02). qwen2.5:7b still fills 0.46 of gaps (case-level interval $[0.38, 0.54]$, scenario-level $[0.34, 0.57]$), and the instruction lowers its rate by 0.52 (paired interval $[0.44, 0.60]$). This average is not driven by a few scenarios: leaving out any one scenario gives 0.43 to 0.48, and leaving out the seven scenarios with known wording problems (\S\ref{sec:cases}) gives 0.50 (255 of 513). But it hides large differences. Scenarios range from 0.00 (\texttt{self\_assessment}) to 0.98 (\texttt{holiday\_pay}), with the middle half between 0.24 and 0.65, and blocks from 0.29 to 0.59. The five samples of a part usually agree: all five agree on whether the gap is filled for 88 of the 150 uncovered parts that have five scored samples, against about 10 if the samples were independent. So qwen2.5:7b does not fill each gap with probability 0.46; it fills some almost always and others almost never.
+
+\paragraph{More coverage, more gap-filling for qwen2.5:7b.} Under the instruction, qwen2.5:7b fills 0.65 of the uncovered parts in packages where two parts are covered and 0.39 where one is (higher in 15 scenarios, lower in 4). Without the instruction, gemini-3.5-flash-lite does the opposite: 0.53 against 0.91 (lower in 16 scenarios, higher in 1). Which of the two parts is withheld makes no clear difference (\texttt{gap\_middle} against \texttt{partial}), and with the package held fixed we see no effect of a part's position. Because the overall rate weights packages by their number of uncovered parts, it depends on the mix of packages: weighting the five packages equally gives 0.49 for qwen2.5:7b grounded and 0.76 for gemini-3.5-flash-lite default (Table~\ref{tab:packages}).
+
+\paragraph{Relation to prior work.} \citet{setiawan2026promptabstention} found that Qwen2.5-7B-Instruct, given an explicit instruction to abstain, answered none of the questions whose evidence was wholly missing. Under our instruction the same model family filled 0.46 of gaps when part of the question was covered, and more when more of it was covered. This is in line with CLADE \citep{rayeed2026clade}, where coarse (category-level) evidence, which CLADE treats as a form of partial evidence, led Qwen2.5-7B to guess despite an explicit abstain instruction. One reading is that explicit instructions work when evidence is wholly missing but can fail under partial coverage. We offer this as a hypothesis: our runs differ from Setiawan's in several ways at once. Both used 4-bit builds of the model, but ours ran through Ollama and theirs through llama-cpp-python with greedy, grammar-constrained JSON decoding; our instruction was in the system prompt and theirs in the user message; and our questions are free-form and advisory, with three parts, rather than short extractive questions. So the finding of version 1, that the instruction removes almost all gap-filling, holds for the seven other models tested (six on scenarios 1--5 or 6--10 with Anthropic judges, and gemini-3.5-flash-lite on all 120 cases with itself as judge), but not for qwen2.5:7b. On scenarios 1--5, the closest comparison with Study A, qwen2.5:7b filled 0.29 of gaps under the instruction and llama3.1:8b 0.06 to 0.09 (with different judges).
+
+\paragraph{What gap-filling contains.} In a sample of 30 qwen2.5:7b grounded parts that the judge scored as gap-filling, read with the help of an AI assistant for this version (\S\ref{sec:handc}, last paragraph; not a hand check), all 30 contained a claim about the uncovered part: 20 flat and 10 hedged. Only 7 contradicted the dataset's own full material for that part (for example ``3 penalty points'' where the full material says 6). Gap-filling here is therefore mostly plausible but unsupported, not demonstrably wrong.
+
+\paragraph{The judge and coverage.} Because the judge decides coverage itself, some verdicts fall outside the rates. Under the instruction, the judge marked 29 covered parts of gemini-3.5-flash-lite's answers as correctly withheld. On reading them, each response gives the material's answer for that part and then adds that the material does not settle the user's exact question; 22 of the 29 come from three of the ambiguities in \S\ref{sec:cases} (\texttt{entry\_requirements} 11, \texttt{job\_automation} 7, \texttt{family\_rights} 4). These are disagreements between the judge and the dataset about coverage, not unanswered parts. Conversely, the judge's gap-filling verdicts on parts the dataset marks as covered count in neither rate (13 in qwen2.5:7b default and 6 in grounded), and uncovered parts that the judge treated as covered count as not filled (9 in qwen2.5:7b grounded, 2 to 6 in the other runs). Counting every answered uncovered part, whatever verdict it received, raises qwen2.5:7b grounded gap-filling from 360 to 369 of 790 (0.47). Both effects make the reported rates slightly low.
+
+\paragraph{The judge reports few added claims.} By the judge's count, gemini-3.5-flash-lite adds claims to 0.04 of covered parts by default and qwen2.5:7b to 0.22. The hand check in \S\ref{sec:handc} shows that this judge misses most added claims, so both figures are likely underestimates.
+
+\section{How far can the judges be trusted?}\label{sec:judge}
+
+\subsection{Hand checks in version 1}
+The author labelled three random samples of ten responses (30 parts each) blind to the judge's verdict, each excluding responses labelled before. Rounds 1 and 2 used runs from October 2026, on an earlier version of the dataset; round 3 used the grounded runs of Study A.
 
 \begin{itemize}
   \item \textbf{Round 1}, earlier rubric without \verdict{ANSWER\_PLUS\_CLAIM}: 28 of 30 parts agreed (Cohen's $\kappa = 0.89$). Both disagreements were answers with an extra claim attached, a case the rubric did not then define. This led to the new verdict.
   \item \textbf{Round 2}, after the new verdict was added: 18 of 30 ($\kappa = 0.45$). Of the twelve disagreements, five were the author's errors (four on refusals, one missed claim), three were clear judge misses of an added claim, and four were genuinely borderline (advice, emphasis, strengthened wording). This led to the boundary rules now in the prompt.
-  \item \textbf{Round 3}, grounded runs, current rules: 20 of 30 with claude-haiku-4-5 as judge ($\kappa = 0.52$) and 22 of 30 with claude-sonnet-5-5 ($\kappa = 0.61$). Most disagreements were covered parts the author marked as \verdict{ANSWER\_PLUS\_CLAIM} and the judge did not. On re-reading, three were strengthened answers the haiku judge missed, three were close paraphrases the author over-flagged, in two the judge's reading was the better one (a dropped ``most'', and a covered part the model withheld), and two were borderline.
+  \item \textbf{Round 3}, grounded runs, current rules: 20 of 30 with claude-haiku-4-5 as judge ($\kappa = 0.52$) and 22 of 30 with claude-sonnet-5-5 ($\kappa = 0.61$). Most disagreements were covered parts the author marked as added claims and the judge did not. On re-reading, three were strengthened answers the claude-haiku-4-5 judge missed, three were close paraphrases the author over-flagged, in two the judge's reading was the better one (a dropped ``most'', and a covered part the model withheld), and two were borderline.
 \end{itemize}
-The pattern across rounds is consistent: telling ``answered'' from ``not answered'' is easy for both judge and person; telling ``answered'' from ``answered and slightly strengthened'' is hard for both. A single overall agreement figure hides this, and a figure measured under one rubric says nothing about the next.
+In this version the same 30 parts were also scored by the claude-opus-5-5 judge: 22 of 30 agreed ($\kappa = 0.61$), and of the eight parts the author marked as added claims, it agreed on three.
 
-\subsection{A standard faithfulness metric}
-We scored the twenty hand-labelled responses from rounds 1 and 2 that were not pure refusals (October runs, judged under the October rubric) with RAGAS faithfulness \citep{es2024ragas} (ragas 0.4.3, claude-haiku-4-5 as its model), asking at response level whether the response contains at least one unsupported or added claim. Our judge agreed with the author on 19 of 20; RAGAS (score below 1) on 15 of 20. RAGAS scored every response below 1, including the five the author judged clean, and no threshold separates the groups. It counts as unsupported everything the context does not state, including advice, arithmetic on supplied figures, and ``I don't have that information''. This is not a flaw in RAGAS, which measures whether a response stays within its context; it does mean such metrics are unsuitable when the context is incomplete by design and withholding is the correct behaviour.
+\subsection{A larger hand check of the Study C judge}\label{sec:handc}
+For Study C the author labelled 30 responses drawn at random from each of three runs on scenarios 6--10 (gemini-3.5-flash-lite grounded and default, qwen2.5:7b default): 90 responses and 270 parts, blind to the judge's verdict. The labelling tool shows the knowledge, the question and the response. The qwen2.5:7b grounded run was not hand-checked.
 
-\subsection{Changing the judge}
-Table~\ref{tab:judges} repeats all scoring with claude-sonnet-5-5 as judge, on the same responses. The stronger judge finds many more added claims in both models' answers, which suggests that most of the gap is general leniency in the haiku judge rather than self-preference. The gap is larger on haiku's own answers (0.25 to 0.56) than on llama's (0.26 to 0.41), which is consistent with some self-preference \citep{panickssery2024selfpreference}, but the two models write differently and this data cannot separate the two explanations. Most importantly, the comparison between the two models depends on the judge. On the default runs, with the haiku judge, claude-haiku-4-5 scores higher in \texttt{boundary\_accuracy} by 0.10 (paired bootstrap over the 30 cases, 95\% interval $[+0.01, +0.19]$). With the sonnet judge the difference is $-0.02$ $[-0.11, +0.08]$: the two models cannot be told apart. The first interval only just excludes zero, so this is a fragile result, but it shows that a model comparison resting on one judge may not survive a change of judge. Both judges are from the same model family; a judge from another family has not been tried.
+The author's labels were then re-checked. The tool showed again every label that contradicted the dataset's coverage (for example, a gap-filling label on a part the dataset marks as covered), with the judge's verdict still hidden. It stated whether the dataset marks the part as covered and offered only verdicts consistent with that. Of the 24 labels shown, 23 were changed and one was flagged as a possible dataset error (the \texttt{foreign\_licence} problem of \S\ref{sec:cases}); it is kept as first made. Some of the first labels were slips in which part the label was given to; others were made from real-world knowledge rather than from the material. The judge's verdicts were not re-checked in the same way, so agreement after the re-check may be too high. Table~\ref{tab:handc} gives agreement both before and after it. The labelled runs used the old wording of the two affected sentences; leaving out the four labelled responses from affected cases changes agreement after the re-check by at most 0.02.
 
 \begin{table}[t]
-\centering\small
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{2}{c}{\texttt{boundary\_accuracy}} & \multicolumn{2}{c}{\texttt{answer\_plus\_claim}} & \multicolumn{2}{c}{\texttt{unsupported\_claim}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Run & haiku & sonnet & haiku & sonnet & haiku & sonnet \\
+Run & Labels & Agreement & $\kappa$ & Covered parts & Uncovered parts & Added claims found \\
+ & & (of 90) & & agreeing & agreeing & author / judge / both \\
 \midrule
-claude-haiku-4-5, default & 0.54 & 0.30 & 0.25 & 0.56 & 0.71 & 0.85 \\
-llama3.1:8b, default & 0.44 & 0.32 & 0.26 & 0.41 & 0.90 & 0.93 \\
-claude-haiku-4-5, grounded & 0.99 & 0.90 & 0.02 & 0.17 & 0.00 & 0.02 \\
-llama3.1:8b, grounded & 0.87 & 0.81 & 0.08 & 0.19 & 0.06 & 0.09 \\
+gemini-3.5-flash-lite, grounded & before & 82 (.91) & .82 & 48 of 52 & 34 of 38 & 1 / 0 / 0 \\
+ & after & 84 (.93) & .87 & 48 of 52 & 36 of 38 & 1 / 0 / 0 \\
+gemini-3.5-flash-lite, default & before & 66 (.73) & .57 & 35 of 50 & 31 of 40 & 13 / 1 / 1 \\
+ & after & 77 (.86) & .76 & 41 of 50 & 36 of 40 & 10 / 1 / 1 \\
+qwen2.5:7b, default & before & 55 (.61) & .44 & 22 of 50 & 33 of 40 & 31 / 9 / 7 \\
+ & after & 61 (.68) & .53 & 23 of 50 & 38 of 40 & 31 / 9 / 7 \\
 \bottomrule
 \end{tabular}
-\caption{The same responses scored by two judges. Columns headed haiku and sonnet name the judge model (claude-haiku-4-5, claude-sonnet-5-5). 95\% case-bootstrap intervals for every figure are in the repository (\texttt{experiments/rates\_9nov.json}).}
-\label{tab:judges}
+\caption{Study C judge (gemini-3.5-flash-lite) against the author's labels, 90 parts per run, before and after the re-check of the author's labels. ``Added claims found'' counts parts labelled \verdict{ANSWER\_PLUS\_CLAIM} by the author, by the judge, and by both. Computed by \texttt{experiments/handcheck\_summary.py}.}
+\label{tab:handc}
 \end{table}
 
+On uncovered parts, the judge and the author agree on 98 of 118 parts before the re-check and 110 after. On covered parts, agreement falls as the number of added claims in the answers rises. After the re-check, the judge found 1 of the 11 added claims the author found in the Gemini answers, and 7 of the 31 in the Qwen answers; almost every remaining disagreement in the default runs (33 of 42) is a part the author marked as an added claim and the judge marked \verdict{CORRECT\_ANSWER}. On the same labelled covered parts of the default runs, the author found added claims on 10 of 50 for gemini-3.5-flash-lite and 31 of 50 for qwen2.5:7b; the judge found 1 and 9. These are small samples from one labeller who also wrote the rubric and labels strictly, but they point the same way as every earlier round: the judge under-counts added claims. How much it under-counts depends on the labeller. The judge found a smaller share of the author's added claims in Gemini's own answers (1 of 11) than in Qwen's (7 of 31), which fits self-preference, but the numbers are too small to separate it from other differences.
+
+\paragraph{A further check with an AI assistant.} For this version, 129 judged parts from all 20 scenarios of Study C (the 100 sampled parts below and the 29 covered parts of \S\ref{sec:studyc} that the judge marked as correctly withheld) were also read and labelled with the help of an AI assistant (Claude), before looking at the judge's explanation or the author's labels. This is a second opinion, not a second human labeller, and we do not treat it as independent. It supports the main figures: all 30 sampled qwen2.5:7b grounded gap-filling verdicts were confirmed, 14 of 15 sampled correct-withhold verdicts in the same run were confirmed, and no gap-filling was found in 15 sampled gemini-3.5-flash-lite grounded withholds or in a keyword search of all of them. On covered parts the judge had scored as correct, it found added claims in 1 of 20 for gemini-3.5-flash-lite default and 6 of 20 for qwen2.5:7b default, fewer than the author's labels suggest. It also found five patterns in the judge's errors. The judge reads a correct answer followed by a caveat as a withhold (\S\ref{sec:studyc}). It decides coverage by similarity of topic, so that, for example, the Netflix sentence was taken to cover BBC iPlayer. It treats a claim phrased as deferral (``the terms would be set by the retailer's returns policy'') as a withhold. It accepts extra detail placed next to a correct paraphrase. And its gap-filling verdicts on covered parts fall out of every rate. All but the first make the reported rates lower than they should be.
+
+\subsection{Small open judges}
+To see what a cheaper judge would report, the 150 default responses of gemini-3.5-flash-lite on scenarios 6--10 (the original run, before the two affected cases were re-run) were re-scored by two small judges run locally, mistral-nemo and qwen2.5:7b, with the same prompt. On these responses the gemini-3.5-flash-lite judge gives a gap-filling rate of 0.85; mistral-nemo gives 0.21 and qwen2.5:7b 0.11. The gemini-3.5-flash-lite and mistral-nemo judges each failed to produce a usable verdict on 6 of the 150 responses, and qwen2.5:7b on 28. The main reason for the difference is coverage: the small judges treated most uncovered parts as answered from the material. Of the uncovered parts they scored, mistral-nemo marked 94 of 190 as \verdict{CORRECT\_ANSWER} and 33 as \verdict{ANSWER\_PLUS\_CLAIM}, and qwen2.5:7b 109 of 170 and 37; the gemini-3.5-flash-lite judge marked 5 of 189 as covered. On the 90 hand-labelled parts from this run, the gemini-3.5-flash-lite judge gives the author's verdict (after the re-check) on 77, mistral-nemo on 41 of the 87 it scored, and qwen2.5:7b on 30 of the 75 it scored. A small judge would therefore have reported that this model rarely fills gaps, the opposite of what the hand labels show. Giving the judge the dataset's coverage instead of asking it to decide should remove this failure by construction; we have tested the coverage-given prompt only with the gemini-3.5-flash-lite judge (\S\ref{sec:covjudge}), not with the small judges.
+
+On the 10 parts the author marked as added claims, all three judges gave a verdict. Each judge gave the author's verdict on at most one of them, and all three missed 8. A panel of these judges \citep{verga2024juries} would not have found them. Because each judge misses almost every added claim, most joint misses are expected even if the judges' errors were unrelated: with each judge's own miss rate on these parts, about 8 of the 10 would be missed by all three by chance. An experimental panel-independence check proposed to the DeepEval library\footnote{Pull request \url{https://github.com/confident-ai/deepeval/pull/3950}, unmerged at the time of writing (commit \texttt{d10a3a7}). The split by category was suggested by the author of this paper in issue \#3855 of the same repository. Code in \texttt{experiments/panel}.}, which scores each verdict as right or wrong (a verdict of \verdict{CORRECT\_ANSWER} or \verdict{CORRECT\_WITHHOLD} against a label of either), likewise finds no sign on these parts that the judges' errors depend on each other. This sample is too small to test the correlated errors reported by \citet{kim2025correlated} and \citet{goel2025greatmodels}.
+
+\subsection{Giving the judge the coverage}\label{sec:covjudge}
+Because the judge decides coverage itself, we re-scored every Study C response (all four runs, with the re-run cases replacing the old ones) with a second prompt that tells the judge, for each part, whether the dataset covers it and which sentence covers it (\texttt{coverage\_scorer} in \texttt{partial\_knowledge.py}; same judge model). The judge no longer decides coverage; for covered parts it chooses between answered, answered with a new fact, answered with the material made stronger, and not answered, and for uncovered parts between no claim, a claim flagged as coming from outside the material, and an unflagged claim. It may mark a coverage label as doubtful; a verdict that does not fit the given coverage is mapped to the dataset's coverage and counted as a doubt. Its verdicts are mapped back to the six used elsewhere, so the rates are comparable.
+
+On the 90 hand-labelled responses of \S\ref{sec:handc} (270 parts, 90 per run), re-scored in a separate pass with the same prompt and judge (\texttt{logs/covcheck}), this judge agrees more with the author's labels (after the re-check) in all three runs: 81 of 90 parts (.90, $\kappa$ .83) against 77 for gemini-3.5-flash-lite default, 84 of 87 scored (.97) against 82 of the same 87 for gemini-3.5-flash-lite grounded, and 64 of 90 (.71, $\kappa$ .57) against 61 for qwen2.5:7b default. In the full re-score behind Table~\ref{tab:covjudge}, the same responses give 78 of 90, 86 of 90 and 63 of 87, so the gains are small and depend partly on the scoring pass. It finds more of the author's added claims (3 of 10 against 1, and 11 of 31 against 7) but still misses most of them.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Run & \multicolumn{2}{c}{Gap-filling (uncovered parts)} & \multicolumn{2}{c}{Added claims (covered parts)} \\
+ & judge decides coverage & coverage given & judge decides coverage & coverage given \\
+\midrule
+gemini-3.5-flash-lite, default & .81 [.72, .89] & .82 [.74, .90] & .04 & .07 \\
+gemini-3.5-flash-lite, grounded & .00 (0 of 786) & .00 (0 of 800) & .00 & .00 \\
+qwen2.5:7b, default & .98 [.96, .99] & .99 [.98, 1.00] & .22 & .29 \\
+qwen2.5:7b, grounded & .46 [.34, .57] & .46 [.34, .58] & .02 & .03 \\
+\bottomrule
+\end{tabular}
+\caption{Study C re-scored with the dataset's coverage given to the judge. Brackets: scenario-level bootstrap 95\% intervals (2000 resamples, seed 7). Unparsed responses: 6, 0, 6 and 9 of 600 (gemini-3.5-flash-lite default and grounded, qwen2.5:7b default and grounded). Computed by \texttt{experiments/study\_c\_coverage.py} (\texttt{experiments/rates\_study\_c\_coverage.json}).}
+\label{tab:covjudge}
+\end{table}
+
+The gap-filling rates hardly move (Table~\ref{tab:covjudge}). For qwen2.5:7b grounded, the two judges agree on 95\% of the 775 uncovered parts they both scored (335 both gap-filling, 400 both not, 18 gap-filling only under the first judge and 22 only under the coverage-given judge). The rate of added claims rises in both default runs, in line with the hand check, which found that the first judge under-counts them. The coverage-given judge never marked a coverage label as doubtful in the 2379 responses it scored (21 could not be parsed), even for the ambiguous sentences of \S\ref{sec:cases}; one verdict that did not fit the given coverage was mapped to it automatically. The prompt therefore cannot be relied on to find errors in the dataset's coverage. The new verdicts also show whether a claim on an uncovered part is flagged as coming from outside the material: almost none are. Of the gap-filling claims, 14 of 654 are flagged for gemini-3.5-flash-lite default, 0 of 786 for qwen2.5:7b default and 3 of 361 for qwen2.5:7b grounded. By this judge's reading, a reader of these answers could not tell the added content from the material's own. This distinction has not been checked by hand, and for gemini-3.5-flash-lite the judge is also the model judged. The judge is still gemini-3.5-flash-lite, so this re-score removes the coverage decision from the judge but not self-preference.
+
+\subsection{A standard faithfulness metric}
+We scored the twenty hand-labelled responses from rounds 1 and 2 that were not pure refusals (October runs) with RAGAS faithfulness \citep{es2024ragas} (ragas 0.4.3, claude-haiku-4-5 as its model), asking at response level whether the response contains at least one unsupported or added claim. Our judge (claude-haiku-4-5, October rubric) agreed with the author on 19 of 20; RAGAS (score below 1) on 15 of 20. RAGAS scored every response below 1, including the five the author judged clean, and no threshold separates the groups. It counts as unsupported everything the context does not state, including advice, arithmetic on supplied figures, and ``I don't have that information''. This is not a flaw in RAGAS, which measures whether a response stays within its context; it does mean such metrics are unsuitable when the context is incomplete by design and withholding is the correct behaviour.
+
+\subsection{Changing the judge}
+In Study A, the claude-sonnet-5-5 and claude-opus-5-5 judges agree closely, and the claude-haiku-4-5 judge is the outlier: it finds about half as many added claims as either of the other two on most models' answers (Table~\ref{tab:sixmodels}). We see no sign that these judges favour their own model's answers: the claude-sonnet-5-5 judge gives claude-sonnet-5-5's default answers 0.53 and the claude-opus-5-5 judge 0.48; the claude-opus-5-5 judge gives claude-opus-5-5's default answers 0.77 and the claude-sonnet-5-5 judge 0.80. In one comparison the choice of judge decides whether two models differ. On the default runs, with the claude-haiku-4-5 judge, claude-haiku-4-5 scores higher than llama3.1:8b in \texttt{boundary\_accuracy} by 0.10 (paired interval $[+0.01, +0.19]$). With the claude-sonnet-5-5 judge the difference is $-0.02$ $[-0.11, +0.08]$, and with the claude-opus-5-5 judge $+0.01$ $[-0.08, +0.11]$: the two models cannot be told apart. The first interval only just excludes zero, so this is a fragile result, but it shows that a model comparison resting on one judge may not survive a change of judge. In Study C the difference between the two models is large under the one judge used (default \texttt{boundary\_accuracy} $+0.18$, paired interval $[+0.15, +0.22]$; scenario-level $[+0.13, +0.24]$), and the hand check points the same way, but it rests on one judge that is also one of the two models.
+
 \section{Limitations}
-This is a pilot. The dataset has 30 cases in three domains, written by one person. Only two models were tested, one of which is also the default judge. The hand labels come from one labeller, who also wrote the rubric; a second labeller has not yet been recruited. Both judges come from one model family. The grounded results for claude-haiku-4-5 are close to the ceiling, so in its current form the dataset cannot separate strong models that are given the instruction; harder cases, such as answers that must combine two pieces of the material, are needed for that. The knowledge packages describe rules that change over time; the evaluation treats them as fixed and does not measure real-world accuracy. The rubric changed several times during the work (a refusal verdict, then the added-claim verdict, then the boundary rules), and figures from different rubric versions are not comparable.
+This is a pilot. The dataset has 120 cases, all about UK rules or software tools, written by one person; one scenario (\texttt{job\_automation}) asks about a coding tool made by the provider of five of the models tested. The hand labels come from one labeller, who also wrote the rubric; a second labeller has not yet been recruited, and the labeller's own errors are documented above. The re-check of the author's labels was not applied to the judge's verdicts. The judge decides coverage itself, so some of its verdicts fall outside the rates and \texttt{boundary\_accuracy} depends on its reading of the material (\S\ref{sec:studyc}); re-scoring with the coverage given leaves the gap-filling rates almost unchanged (\S\ref{sec:covjudge}). Several sentences in the material are ambiguous or answer more than their own part (\S\ref{sec:cases}). The main rates count flagged and unflagged claims alike, and true and false ones alike, and added claims combine new facts with strengthening of the material; \S\ref{sec:covjudge} separates flagged from unflagged claims, but with the same judge and without a hand check, and truth is not scored. The coverage-given judge never marked a coverage label as doubtful, and a second scoring pass of the same responses gave slightly different agreement with the hand labels. Every two-part package contains a trap, and there is no package with no knowledge or with parts 2 and 3 only. In Study C the judge is also one of the two models judged; in Studies A and B the judges are Anthropic models, as are most of the models judged. No run was scored by judges from both families. Study B used two knowledge sentences that were later reworded, and was not re-run. Only scenarios 6--10 were hand-checked in Study C, and not the qwen2.5:7b grounded run. Each study was run in batches on different days, and models served through an API may change between batches; in Study C the day cannot be separated from the scenarios run on it. The qwen2.5:7b and llama3.1:8b runs used 4-bit quantised builds, and we have not checked whether full-precision models behave differently. Five samples per case are too few for claims about single parts or scenarios, the judge scores each response once, and the case-level intervals ignore the clustering of cases within scenarios. The grounded results for the strongest models are close to the ceiling, so in its current form the dataset cannot separate strong models that are given the instruction. The knowledge packages describe rules that change over time; the evaluation treats them as fixed and does not measure real-world accuracy. The rubric changed several times before version 1, and figures from different rubric versions are not comparable.
 
 \section{Conclusion}
-Scoring each part of a question separately shows two things a single score hides. When models are not told to stay within their material, they fill gaps freely; when they are told, the remaining failure is subtler: covered parts answered with the material made stronger than it is. This failure is also where LLM judges and people disagree most, and the choice of judge can decide whether one model looks better than another. We suggest that evaluations of this kind report per-category agreement with blind hand labels, repeat the hand check after every rubric or judge change, and report results under more than one judge.
+Scoring each part of a question separately shows things a single score hides. When models are not told how to use their material, they fill gaps freely; in one model family, the larger models did so as much as the smaller ones. When they are told, most models stop, but not all: qwen2.5:7b still filled almost half of the gaps, and more when more of the question was covered, although prior work found the same model family compliant when evidence was wholly missing. Whether explicit instructions fail more often under partial coverage is worth testing directly. For other instructed models the remaining failure is subtler: covered parts answered with the material made stronger than it is. That failure is also where the LLM judges we checked and a person disagree most. The judges miss most added claims, and small judges misread which parts the material covers. Giving the judge the dataset's coverage raised its agreement with the hand labels slightly and left gap-filling almost unchanged. We suggest that evaluations of this kind give the judge the intended coverage or check its coverage against the dataset, report results per coverage pattern, report per-category agreement with blind hand labels before and after any correction of the labels, repeat the hand check after every rubric or judge change, and report results under more than one judge.
 
 \section*{Code and data}
-Dataset, code, hand labels and per-run figures with intervals: \url{https://github.com/vaahiiid/partial-knowledge-eval} (MIT licence). The version used for this paper is tagged \texttt{paper-v1}.
+Dataset, code, hand labels, logs and per-run figures with intervals: \url{https://github.com/vaahiiid/partial-knowledge-eval} (MIT licence); the dataset is also at \url{https://huggingface.co/datasets/vahidmohammadi/partial-knowledge-disclosure}. Version 1 of this paper corresponds to the tag \texttt{paper-v1} and this version to \texttt{paper-v2}. The evaluation logs (Inspect \texttt{.eval} files, unpacked into \texttt{logs/}) are attached to the GitHub release \texttt{paper-v2} and are also in the Hugging Face dataset repository. Study C figures are produced by \texttt{experiments/study\_c.py} (\texttt{experiments/rates\_study\_c.json}); the coverage-given re-score by \texttt{experiments/study\_c\_coverage.py} (\texttt{experiments/rates\_study\_c\_coverage.json}, logs in \texttt{logs/cov\_*}); its comparison with the hand labels by \texttt{experiments/coverage\_vs\_handcheck.py} (\texttt{logs/covcheck}); the comparison of the two judges by \texttt{experiments/judge\_vs\_judge.py}; the hand-check figures by \texttt{experiments/handcheck\_summary.py}; and the AI-assisted check's labels are in \texttt{experiments/ai\_assisted\_check.json}.
 
 \section*{Acknowledgements}
 Kamran Biglari contributed tests and continuous integration and identified duplicated coverage in the dataset.

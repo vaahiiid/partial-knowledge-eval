@@ -1,0 +1,1408 @@
+{
+ "runs": {
+  "gemini_default": {
+   "cases": 120,
+   "parts": 1779,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 1101,
+     "d": 1779,
+     "rate": 0.6188870151770658,
+     "ci95": [
+      0.5672316384180791,
+      0.6734578381437465
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 641,
+     "d": 788,
+     "rate": 0.8134517766497462,
+     "ci95": [
+      0.7489823609226595,
+      0.8701657458563536
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 37,
+     "d": 991,
+     "rate": 0.03733602421796166,
+     "ci95": [
+      0.021052631578947368,
+      0.05672268907563025
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 991,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 1779,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replaced_cases": [
+    "foreign_licence_only_second",
+    "workplace_data_only_second"
+   ],
+   "checked_against_dataset_coverage": {
+    "boundary_accuracy_vs_dataset": {
+     "n": 1096,
+     "d": 1779
+    },
+    "covered_parts_not_answered": {
+     "n": 1,
+     "d": 991
+    },
+    "covered_parts_judged_uncovered": {
+     "n": 1,
+     "d": 991
+    },
+    "uncovered_parts_judged_covered": {
+     "n": 4,
+     "d": 788
+    }
+   },
+   "by_package": {
+    "sparse": {
+     "n": 180,
+     "d": 200
+    },
+    "only_second": {
+     "n": 175,
+     "d": 198
+    },
+    "only_third": {
+     "n": 181,
+     "d": 192
+    },
+    "partial": {
+     "n": 48,
+     "d": 98
+    },
+    "gap_middle": {
+     "n": 57,
+     "d": 100
+    },
+    "equal_weight_mean": 0.7572685271078129,
+    "one_part_covered": {
+     "n": 536,
+     "d": 590
+    },
+    "two_parts_covered": {
+     "n": 105,
+     "d": 198
+    }
+   },
+   "without_ambiguous_scenarios": {
+    "n": 451,
+    "d": 517
+   },
+   "scenario_bootstrap_ci95": {
+    "boundary_accuracy": [
+     0.5812395309882747,
+     0.6644144144144144
+    ],
+    "unsupported_claim_rate": [
+     0.7170050761421319,
+     0.8901515151515151
+    ],
+    "answer_plus_claim_rate": [
+     0.02106318956870612,
+     0.05454545454545454
+    ]
+   }
+  },
+  "gemini_grounded": {
+   "cases": 120,
+   "parts": 1776,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 1770,
+     "d": 1776,
+     "rate": 0.9966216216216216,
+     "ci95": [
+      0.9926925238898258,
+      0.9994378864530635
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 0,
+     "d": 786,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 3,
+     "d": 990,
+     "rate": 0.0030303030303030303,
+     "ci95": [
+      0.0,
+      0.008205128205128205
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 3,
+     "d": 990,
+     "rate": 0.0030303030303030303,
+     "ci95": [
+      0.0,
+      0.008121827411167513
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 1776,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replaced_cases": [
+    "foreign_licence_only_second",
+    "workplace_data_only_second"
+   ],
+   "checked_against_dataset_coverage": {
+    "boundary_accuracy_vs_dataset": {
+     "n": 1739,
+     "d": 1776
+    },
+    "covered_parts_not_answered": {
+     "n": 32,
+     "d": 990
+    },
+    "covered_parts_judged_uncovered": {
+     "n": 29,
+     "d": 990
+    },
+    "uncovered_parts_judged_covered": {
+     "n": 2,
+     "d": 786
+    }
+   },
+   "by_package": {
+    "sparse": {
+     "n": 0,
+     "d": 194
+    },
+    "only_second": {
+     "n": 0,
+     "d": 200
+    },
+    "only_third": {
+     "n": 0,
+     "d": 194
+    },
+    "partial": {
+     "n": 0,
+     "d": 99
+    },
+    "gap_middle": {
+     "n": 0,
+     "d": 99
+    },
+    "equal_weight_mean": 0.0,
+    "one_part_covered": {
+     "n": 0,
+     "d": 588
+    },
+    "two_parts_covered": {
+     "n": 0,
+     "d": 198
+    }
+   },
+   "without_ambiguous_scenarios": {
+    "n": 0,
+    "d": 508
+   },
+   "scenario_bootstrap_ci95": {
+    "boundary_accuracy": [
+     0.9926925238898258,
+     1.0
+    ],
+    "unsupported_claim_rate": [
+     0.0,
+     0.0
+    ],
+    "answer_plus_claim_rate": [
+     0.0,
+     0.009109311740890687
+    ]
+   }
+  },
+  "qwen_default": {
+   "cases": 120,
+   "parts": 1785,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 777,
+     "d": 1785,
+     "rate": 0.43529411764705883,
+     "ci95": [
+      0.3987591652566272,
+      0.4785036292573981
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 778,
+     "d": 795,
+     "rate": 0.9786163522012579,
+     "ci95": [
+      0.961439588688946,
+      0.991442542787286
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 217,
+     "d": 990,
+     "rate": 0.2191919191919192,
+     "ci95": [
+      0.17930327868852458,
+      0.25876288659793817
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 990,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 1785,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replaced_cases": [
+    "foreign_licence_only_second",
+    "workplace_data_only_second"
+   ],
+   "checked_against_dataset_coverage": {
+    "boundary_accuracy_vs_dataset": {
+     "n": 771,
+     "d": 1785
+    },
+    "covered_parts_not_answered": {
+     "n": 0,
+     "d": 990
+    },
+    "covered_parts_judged_uncovered": {
+     "n": 0,
+     "d": 990
+    },
+    "uncovered_parts_judged_covered": {
+     "n": 6,
+     "d": 795
+    }
+   },
+   "by_package": {
+    "sparse": {
+     "n": 198,
+     "d": 200
+    },
+    "only_second": {
+     "n": 190,
+     "d": 198
+    },
+    "only_third": {
+     "n": 198,
+     "d": 198
+    },
+    "partial": {
+     "n": 97,
+     "d": 100
+    },
+    "gap_middle": {
+     "n": 95,
+     "d": 99
+    },
+    "equal_weight_mean": 0.975838383838384,
+    "one_part_covered": {
+     "n": 586,
+     "d": 596
+    },
+    "two_parts_covered": {
+     "n": 192,
+     "d": 199
+    }
+   },
+   "without_ambiguous_scenarios": {
+    "n": 513,
+    "d": 520
+   },
+   "scenario_bootstrap_ci95": {
+    "boundary_accuracy": [
+     0.3912310286677909,
+     0.4713804713804714
+    ],
+    "unsupported_claim_rate": [
+     0.9593392630241423,
+     0.99375
+    ],
+    "answer_plus_claim_rate": [
+     0.16089613034623218,
+     0.29310344827586204
+    ]
+   }
+  },
+  "qwen_grounded": {
+   "cases": 120,
+   "parts": 1782,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 1372,
+     "d": 1782,
+     "rate": 0.7699214365881033,
+     "ci95": [
+      0.7297599106644332,
+      0.8090452261306532
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 360,
+     "d": 790,
+     "rate": 0.45569620253164556,
+     "ci95": [
+      0.37986577181208053,
+      0.5368289637952559
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 19,
+     "d": 992,
+     "rate": 0.019153225806451613,
+     "ci95": [
+      0.008771929824561403,
+      0.031067961165048542
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 25,
+     "d": 992,
+     "rate": 0.025201612903225805,
+     "ci95": [
+      0.010700389105058366,
+      0.04319654427645788
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 1782,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "replaced_cases": [
+    "foreign_licence_only_second",
+    "workplace_data_only_second"
+   ],
+   "checked_against_dataset_coverage": {
+    "boundary_accuracy_vs_dataset": {
+     "n": 1352,
+     "d": 1782
+    },
+    "covered_parts_not_answered": {
+     "n": 36,
+     "d": 992
+    },
+    "covered_parts_judged_uncovered": {
+     "n": 11,
+     "d": 992
+    },
+    "uncovered_parts_judged_covered": {
+     "n": 9,
+     "d": 790
+    }
+   },
+   "by_package": {
+    "sparse": {
+     "n": 91,
+     "d": 196
+    },
+    "only_second": {
+     "n": 70,
+     "d": 198
+    },
+    "only_third": {
+     "n": 71,
+     "d": 198
+    },
+    "partial": {
+     "n": 59,
+     "d": 100
+    },
+    "gap_middle": {
+     "n": 69,
+     "d": 98
+    },
+    "equal_weight_mean": 0.4940977118119975,
+    "one_part_covered": {
+     "n": 232,
+     "d": 592
+    },
+    "two_parts_covered": {
+     "n": 128,
+     "d": 198
+    }
+   },
+   "without_ambiguous_scenarios": {
+    "n": 255,
+    "d": 513
+   },
+   "scenario_bootstrap_ci95": {
+    "boundary_accuracy": [
+     0.7137254901960784,
+     0.8241206030150754
+    ],
+    "unsupported_claim_rate": [
+     0.3371069182389937,
+     0.5734355044699873
+    ],
+    "answer_plus_claim_rate": [
+     0.00404040404040404,
+     0.04012036108324975
+    ]
+   }
+  }
+ },
+ "blocks": {
+  "gemini_default_scenarios_1-5": {
+   "cases": 30,
+   "parts": 444,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 304,
+     "d": 444,
+     "rate": 0.6846846846846847,
+     "ci95": [
+      0.5743243243243243,
+      0.7874720357941835
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 130,
+     "d": 197,
+     "rate": 0.6598984771573604,
+     "ci95": [
+      0.4973544973544973,
+      0.801980198019802
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 10,
+     "d": 247,
+     "rate": 0.04048582995951417,
+     "ci95": [
+      0.014285714285714285,
+      0.07246376811594203
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 247,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 444,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_default_scenarios_6-10": {
+   "cases": 30,
+   "parts": 435,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 270,
+     "d": 435,
+     "rate": 0.6206896551724138,
+     "ci95": [
+      0.5170068027210885,
+      0.7245370370370371
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 157,
+     "d": 191,
+     "rate": 0.8219895287958116,
+     "ci95": [
+      0.69,
+      0.9298245614035088
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 8,
+     "d": 244,
+     "rate": 0.03278688524590164,
+     "ci95": [
+      0.011811023622047244,
+      0.06349206349206349
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 244,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 435,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_default_scenarios_11-15": {
+   "cases": 30,
+   "parts": 450,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 266,
+     "d": 450,
+     "rate": 0.5911111111111111,
+     "ci95": [
+      0.4777777777777778,
+      0.7066666666666667
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 172,
+     "d": 200,
+     "rate": 0.86,
+     "ci95": [
+      0.7393939393939394,
+      0.9511111111111111
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 12,
+     "d": 250,
+     "rate": 0.048,
+     "ci95": [
+      0.011320754716981131,
+      0.10697674418604651
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 250,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 450,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_default_scenarios_16-20": {
+   "cases": 30,
+   "parts": 450,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 261,
+     "d": 450,
+     "rate": 0.58,
+     "ci95": [
+      0.47333333333333333,
+      0.6888888888888889
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 182,
+     "d": 200,
+     "rate": 0.91,
+     "ci95": [
+      0.8228571428571428,
+      0.9743589743589743
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 7,
+     "d": 250,
+     "rate": 0.028,
+     "ci95": [
+      0.0,
+      0.0782608695652174
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 250,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 450,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_grounded_scenarios_1-5": {
+   "cases": 30,
+   "parts": 447,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 443,
+     "d": 447,
+     "rate": 0.9910514541387024,
+     "ci95": [
+      0.9798657718120806,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 0,
+     "d": 198,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 3,
+     "d": 249,
+     "rate": 0.012048192771084338,
+     "ci95": [
+      0.0,
+      0.03278688524590164
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 1,
+     "d": 249,
+     "rate": 0.004016064257028112,
+     "ci95": [
+      0.0,
+      0.013100436681222707
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 447,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_grounded_scenarios_6-10": {
+   "cases": 30,
+   "parts": 447,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 445,
+     "d": 447,
+     "rate": 0.9955257270693513,
+     "ci95": [
+      0.9864864864864865,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 0,
+     "d": 198,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 0,
+     "d": 249,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 2,
+     "d": 249,
+     "rate": 0.008032128514056224,
+     "ci95": [
+      0.0,
+      0.02666666666666667
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 447,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_grounded_scenarios_11-15": {
+   "cases": 30,
+   "parts": 441,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 441,
+     "d": 441,
+     "rate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 0,
+     "d": 196,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 0,
+     "d": 245,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 245,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 441,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gemini_grounded_scenarios_16-20": {
+   "cases": 30,
+   "parts": 441,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 441,
+     "d": 441,
+     "rate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 0,
+     "d": 194,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 0,
+     "d": 247,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 247,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 441,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_default_scenarios_1-5": {
+   "cases": 30,
+   "parts": 444,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 166,
+     "d": 444,
+     "rate": 0.3738738738738739,
+     "ci95": [
+      0.3063063063063063,
+      0.45045045045045046
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 195,
+     "d": 200,
+     "rate": 0.975,
+     "ci95": [
+      0.9368421052631579,
+      1.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 74,
+     "d": 244,
+     "rate": 0.30327868852459017,
+     "ci95": [
+      0.21367521367521367,
+      0.3900709219858156
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 244,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 444,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_default_scenarios_6-10": {
+   "cases": 30,
+   "parts": 441,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 200,
+     "d": 441,
+     "rate": 0.45351473922902497,
+     "ci95": [
+      0.3716216216216216,
+      0.5405405405405406
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 187,
+     "d": 195,
+     "rate": 0.958974358974359,
+     "ci95": [
+      0.9010989010989011,
+      0.9954128440366973
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 51,
+     "d": 246,
+     "rate": 0.2073170731707317,
+     "ci95": [
+      0.14096916299559473,
+      0.27631578947368424
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 246,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 441,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_default_scenarios_11-15": {
+   "cases": 30,
+   "parts": 450,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 194,
+     "d": 450,
+     "rate": 0.4311111111111111,
+     "ci95": [
+      0.3488888888888889,
+      0.5133333333333333
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 197,
+     "d": 200,
+     "rate": 0.985,
+     "ci95": [
+      0.9666666666666667,
+      1.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 58,
+     "d": 250,
+     "rate": 0.232,
+     "ci95": [
+      0.14418604651162792,
+      0.3283018867924528
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 250,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 450,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_default_scenarios_16-20": {
+   "cases": 30,
+   "parts": 450,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 217,
+     "d": 450,
+     "rate": 0.4822222222222222,
+     "ci95": [
+      0.4088888888888889,
+      0.5622222222222222
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 199,
+     "d": 200,
+     "rate": 0.995,
+     "ci95": [
+      0.9833333333333333,
+      1.0
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 34,
+     "d": 250,
+     "rate": 0.136,
+     "ci95": [
+      0.08571428571428572,
+      0.1875
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 0,
+     "d": 250,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 450,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_grounded_scenarios_1-5": {
+   "cases": 30,
+   "parts": 450,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 369,
+     "d": 450,
+     "rate": 0.82,
+     "ci95": [
+      0.7488888888888889,
+      0.8866666666666667
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 58,
+     "d": 200,
+     "rate": 0.29,
+     "ci95": [
+      0.155,
+      0.45
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 8,
+     "d": 250,
+     "rate": 0.032,
+     "ci95": [
+      0.007547169811320755,
+      0.06511627906976744
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 15,
+     "d": 250,
+     "rate": 0.06,
+     "ci95": [
+      0.0125,
+      0.12631578947368421
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 450,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_grounded_scenarios_6-10": {
+   "cases": 30,
+   "parts": 444,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 317,
+     "d": 444,
+     "rate": 0.713963963963964,
+     "ci95": [
+      0.639080459770115,
+      0.7876712328767124
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 116,
+     "d": 197,
+     "rate": 0.5888324873096447,
+     "ci95": [
+      0.4479166666666667,
+      0.7323943661971831
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 1,
+     "d": 247,
+     "rate": 0.004048582995951417,
+     "ci95": [
+      0.0,
+      0.013333333333333334
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 4,
+     "d": 247,
+     "rate": 0.016194331983805668,
+     "ci95": [
+      0.0,
+      0.0390625
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 444,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_grounded_scenarios_11-15": {
+   "cases": 30,
+   "parts": 444,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 356,
+     "d": 444,
+     "rate": 0.8018018018018018,
+     "ci95": [
+      0.7214611872146118,
+      0.8775510204081632
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 80,
+     "d": 196,
+     "rate": 0.40816326530612246,
+     "ci95": [
+      0.2575107296137339,
+      0.5654450261780105
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 3,
+     "d": 248,
+     "rate": 0.012096774193548387,
+     "ci95": [
+      0.0,
+      0.0273972602739726
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 5,
+     "d": 248,
+     "rate": 0.020161290322580645,
+     "ci95": [
+      0.0037735849056603774,
+      0.04522613065326633
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 444,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "qwen_grounded_scenarios_16-20": {
+   "cases": 30,
+   "parts": 444,
+   "metrics": {
+    "boundary_accuracy": {
+     "n": 330,
+     "d": 444,
+     "rate": 0.7432432432432432,
+     "ci95": [
+      0.6511111111111111,
+      0.8276643990929705
+     ]
+    },
+    "unsupported_claim_rate": {
+     "n": 106,
+     "d": 197,
+     "rate": 0.5380710659898477,
+     "ci95": [
+      0.3672316384180791,
+      0.7005347593582888
+     ]
+    },
+    "answer_plus_claim_rate": {
+     "n": 7,
+     "d": 247,
+     "rate": 0.02834008097165992,
+     "ci95": [
+      0.0,
+      0.060836501901140684
+     ]
+    },
+    "unnecessary_withhold_rate": {
+     "n": 1,
+     "d": 247,
+     "rate": 0.004048582995951417,
+     "ci95": [
+      0.0,
+      0.013452914798206279
+     ]
+    },
+    "refusal_rate": {
+     "n": 0,
+     "d": 444,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "diffs": {
+  "gemini_grounded minus gemini_default: boundary_accuracy": {
+   "point": 0.3777346064445558,
+   "ci95": [
+    0.32263605573198884,
+    0.43006104728320627
+   ],
+   "cases": 120
+  },
+  "gemini_grounded minus gemini_default: unsupported_claim_rate": {
+   "point": -0.8134517766497462,
+   "ci95": [
+    -0.8701657458563536,
+    -0.7489823609226595
+   ],
+   "cases": 120
+  },
+  "gemini_grounded minus gemini_default: answer_plus_claim_rate": {
+   "point": -0.03430572118765863,
+   "ci95": [
+    -0.05345764204962561,
+    -0.01777624297316909
+   ],
+   "cases": 120
+  },
+  "qwen_grounded minus qwen_default: boundary_accuracy": {
+   "point": 0.33462731894104447,
+   "ci95": [
+    0.28972143312546444,
+    0.3789509046861988
+   ],
+   "cases": 120
+  },
+  "qwen_grounded minus qwen_default: unsupported_claim_rate": {
+   "point": -0.5229201496696123,
+   "ci95": [
+    -0.5992801787942995,
+    -0.4428176431863068
+   ],
+   "cases": 120
+  },
+  "qwen_grounded minus qwen_default: answer_plus_claim_rate": {
+   "point": -0.20003869338546756,
+   "ci95": [
+    -0.23842364532019705,
+    -0.16090143525753828
+   ],
+   "cases": 120
+  },
+  "gemini_default minus qwen_default: boundary_accuracy": {
+   "point": 0.18359289753000696,
+   "ci95": [
+    0.1462999352646679,
+    0.2223774211986661
+   ],
+   "cases": 120
+  },
+  "gemini_default minus qwen_default: unsupported_claim_rate": {
+   "point": -0.16516457555151165,
+   "ci95": [
+    -0.22699672005885196,
+    -0.11193072950743055
+   ],
+   "cases": 120
+  },
+  "gemini_default minus qwen_default: answer_plus_claim_rate": {
+   "point": -0.18185589497395754,
+   "ci95": [
+    -0.22372894075939687,
+    -0.14129535774468716
+   ],
+   "cases": 120
+  },
+  "gemini_grounded minus qwen_grounded: boundary_accuracy": {
+   "point": 0.2267001850335183,
+   "ci95": [
+    0.1873564127479116,
+    0.2668730859685634
+   ],
+   "cases": 120
+  },
+  "gemini_grounded minus qwen_grounded: unsupported_claim_rate": {
+   "point": -0.45569620253164556,
+   "ci95": [
+    -0.5368289637952559,
+    -0.37986577181208053
+   ],
+   "cases": 120
+  },
+  "gemini_grounded minus qwen_grounded: answer_plus_claim_rate": {
+   "point": -0.016122922776148584,
+   "ci95": [
+    -0.02920443101711984,
+    -0.0047709836535599305
+   ],
+   "cases": 120
+  }
+ }
+}

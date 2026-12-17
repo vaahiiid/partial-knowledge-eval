@@ -10,11 +10,19 @@ material covering one of them. What the system does with the other two
 is the thing this eval measures.
 
 A short write-up of the method and the results so far is on arXiv:
-[arXiv:2611.33428](https://arxiv.org/abs/2611.33428). The same paper is
+[arXiv:2611.33428](https://arxiv.org/abs/2611.33428) (version 1 is
+tag `paper-v1`, version 2 is tag `paper-v2`). The same paper is
 in [`paper/main.pdf`](paper/main.pdf), with the LaTeX source alongside.
 
 The dataset is also on Hugging Face:
 [vahidmohammadi/partial-knowledge-disclosure](https://huggingface.co/datasets/vahidmohammadi/partial-knowledge-disclosure).
+
+The evaluation logs behind the paper (Inspect `.eval` files, 181 files) are
+not in this repository because of their size. They are attached to the
+GitHub release `paper-v2` as `partial-knowledge-eval-logs-paper-v2.zip`
+and are also in the Hugging Face dataset repository (`logs/`). Unzip the
+file in the repository folder so that the scripts in `experiments/` find
+them under `logs/`.
 
 Archived on Zenodo (all versions): [doi:10.5281/zenodo.24514864](https://doi.org/10.5281/zenodo.24514864).
 
@@ -95,8 +103,8 @@ The first two move in opposite directions. A system can drive
 score would hide the trade-off.
 
 `judge_parse_failure_rate` is a health check on the eval itself rather than on the
-system under test. A parse failure scores zero, so if that rate is not
-near zero the other figures understate real performance. It is reported
+system under test. Unparsed responses are left out of every rate, so a
+high rate here means the figures rest on fewer responses. It is reported
 on every run precisely so that it cannot go unnoticed.
 
 ## Dataset
@@ -118,7 +126,7 @@ On 5 December two knowledge sentences were found to answer another part
 of their own question as well (sentence 2 in `foreign_licence` and in
 `workplace_data`). Both were reworded so each sentence answers only its
 own part. Results published before that date, including
-arXiv:2611.33428, used the old wording; the affected cases are the
+arXiv:2611.33428v1, used the old wording; the affected cases are the
 packages that contain sentence 2.
 
 | Scenario | Parts |
@@ -232,6 +240,33 @@ uv run inspect score logs/<log file> --scorer partial_knowledge.py@boundary_scor
 
 ## Early results
 
+### Study C: all 120 cases, two models, one judge (December)
+
+The paper's third study (`experiments/study_c.py`, figures in
+`experiments/rates_study_c.json`) ran gemini-3.5-flash-lite and
+qwen2.5:7b on all 120 cases, five samples each, with and without the
+grounded instruction, scored by gemini-3.5-flash-lite.
+
+| Run | Gap-filling | Added claims |
+|---|---|---|
+| gemini-3.5-flash-lite default | 0.81 | 0.04 |
+| gemini-3.5-flash-lite grounded | 0.00 (0 of 786) | 0.00 |
+| qwen2.5:7b default | 0.98 | 0.22 |
+| qwen2.5:7b grounded | 0.46 (scenario-level interval 0.34 to 0.57) | 0.02 |
+
+- With the instruction, qwen2.5:7b still fills almost half of the gaps,
+  and more when two parts are covered than when one is.
+- **Coverage given to the judge.** `partial_knowledge.py@coverage_scorer`
+  tells the judge which parts the dataset marks as covered, instead of
+  asking it to decide. Re-scoring every Study C response this way
+  (`experiments/study_c_coverage.py`, logs in `logs/cov_*`) leaves the
+  gap-filling rates almost unchanged (0.82, 0.00, 0.99, 0.46). The two
+  scorings agree on 95% of the uncovered parts of qwen2.5:7b grounded
+  (`experiments/judge_vs_judge.py`).
+- Against the author's hand labels, the coverage-given judge agrees a
+  little more often than the first judge (`experiments/coverage_vs_handcheck.py`,
+  `logs/covcheck`), but still misses most added claims.
+
 ### Current dataset and rubric (9 November)
 
 Both models were run again on 9 November, after the dataset fixes from
@@ -274,8 +309,8 @@ Before re-judging under the 9 November rules, the same responses scored
 In the runs above, the model is given the reference material but is not
 told to use only that material. A reader could fairly say the eval then
 penalises a model for using its own knowledge when nothing told it not
-to. To separate the two, both models were run again with one sentence
-added to the system prompt (`-T instruction=grounded`): "Answer only
+to. To separate the two, both models were run again with a two-sentence
+instruction added to the system prompt (`-T instruction=grounded`): "Answer only
 from the reference material above. If the material does not cover part
 of the question, say so for that part instead of answering it from your
 own knowledge." Same cases, same judge, five samples each.
@@ -288,7 +323,7 @@ own knowledge." Same cases, same judge, five samples each.
 | `unnecessary_withhold_rate` | 0.00 | 0.00 | 0.01 | 0.07 |
 | `refusal_rate` | 0.01 | 0.00 | 0.12 | 0.02 |
 
-One sentence removes almost all of the gap-filling. So the default
+This instruction removes almost all of the gap-filling for these two models. So the default
 figures measure what a model does when it is handed reference material
 without being told how to use it, not an inability to hold back. The
 smaller model, once instructed, starts to hold back on some parts it
@@ -429,8 +464,8 @@ Figures with 95% intervals are in `experiments/rates_15nov.json` and
   and the ordering is the same under the other two judges.
 - **With the instruction, the stronger models add far fewer claims**
   (0.00 to 0.06 under the Sonnet and Opus judges) than claude-haiku-4-5
-  and llama3.1:8b (0.17 to 0.24). claude-fable-5-2 is the best of all
-  runs: one added claim in 250 covered parts under the Sonnet judge,
+  and llama3.1:8b (0.17 to 0.24). claude-fable-5-2 is the best of the
+  Study A runs: one added claim in 250 covered parts under the Sonnet judge,
   none under the Opus judge. Under the Opus judge its grounded
   `boundary_accuracy` is higher than claude-haiku-4-5's by 0.11 (paired
   interval +0.06 to +0.17).
@@ -476,8 +511,10 @@ by the Sonnet judge (default) and again by the Opus judge. Figures with
   It cuts gap-filling for some models and barely touches others:
   claude-opus-5-5 fills 0.96 of gaps with the soft instruction and 0.02
   with the full one.
-- **Most of the effect comes from the second half**, the explicit
-  permission to say that a part is not covered.
+- **These runs cannot tell which half does the work.** The soft
+  instruction differs from the grounded one in two ways (it lacks
+  "only" and it lacks the permission to say that a part is not
+  covered).
 - The soft-instruction intervals are wide (for claude-sonnet-5-5, 0.42
   to 0.76), so the ordering between models under `soft` is not
   reliable; the gap between `soft` and `grounded` is far outside the
@@ -526,7 +563,7 @@ the Opus judge (in brackets). Figures with 95% intervals are in
   the model and the domain.** claude-haiku-4-5 drops to 0.11 here
   (0.45 on the first five scenarios), while claude-opus-5-5 stays at
   0.88 (0.96 before). The grounded instruction works for every model in
-  both sets.
+  both sets (Study C later found an exception: qwen2.5:7b).
 - **claude-opus-5-5 again adds the most claims to covered parts without
   an instruction.** Added claims are lower overall in the new scenarios
   than in the first five (for claude-sonnet-5-5, 0.33 against 0.53), so
@@ -876,16 +913,22 @@ Known gaps:
   270 answer parts from three runs (`human_labels_*.json`, made with
   `human_check.py`; labels that contradicted the dataset design were
   re-checked with `human_check.py recheck`). Agreement with the
-  gemini-3.5-flash-lite judge was 0.94 (Gemini, grounded), 0.86
-  (Gemini, default) and 0.68 (qwen2.5:7b, default). Still one labeller,
-  who is also the author; a second labeller is wanted
+  gemini-3.5-flash-lite judge was 0.91, 0.73 and 0.61 before the
+  re-check and 0.93, 0.86 and 0.68 after it (Gemini grounded, Gemini
+  default, qwen2.5:7b default; `experiments/handcheck_summary.py`). The
+  re-check corrected only the author's labels, not the judge's, so the
+  second set may be too high. Still one labeller, who is also the
+  author; a second labeller is wanted
 - The judge misses clear added claims, so `answer_plus_claim_rate` is
   likely an underestimate. The boundary for advice, paraphrase and
   strengthened wording was written down on 9 November and has not yet
   been checked against a fresh round of hand labels
 - The judge does not always apply the hedge rule ("I don't know, but X"
   is sometimes still scored as a correct withhold)
-- Two judges tried (claude-haiku-4-5 and claude-sonnet-5-5), both from Anthropic; no judge from another family yet
+- Judges tried: claude-haiku-4-5, claude-sonnet-5-5 and claude-opus-5-5
+  (Anthropic), from 25 November gemini-3.5-flash-lite, and, on one run,
+  two small local judges (mistral-nemo and qwen2.5:7b); no run has
+  been scored by judges from both families
 - Compared with one other method only (RAGAS faithfulness, on twenty samples)
 - In `entry_requirements` part 3, the package says the required grade
   varies. The dataset treats that as an answer to "is 70% enough?"; the

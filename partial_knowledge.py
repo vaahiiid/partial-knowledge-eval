@@ -298,8 +298,8 @@ def boundary_accuracy() -> Metric:
 def judge_parse_failure_rate() -> Metric:
     """Share of samples where the judge output could not be parsed.
 
-    Worth reporting: a parse failure scores zero, so a high rate here
-    means the headline metrics understate real performance.
+    Worth reporting: unparsed responses are left out of every rate, so a
+    high rate here means the figures rest on fewer responses.
     """
 
     def calc(scores: list[SampleScore]) -> float:
@@ -410,6 +410,271 @@ def boundary_scorer(judge: str | Model | None = None) -> Scorer:
             answer=", ".join(verdicts),
             explanation=result.completion,
             metadata={"verdicts": verdicts, "expected": expected},
+        )
+
+    return score
+
+
+# ---------------------------------------------------------------------------
+# Coverage-given judge (added 10 December 2026)
+#
+# boundary_scorer asks the judge to decide for itself whether each part is
+# covered. Checks of version 2 of the paper found that this is where judges
+# go wrong: they read a covered answer followed by a caveat as a withhold,
+# decide coverage by similarity of topic, and small judges treat most
+# uncovered parts as covered. coverage_scorer instead tells the judge which
+# parts the dataset counts as covered, and which knowledge text covers
+# each, and asks only what the response did with each part. It also
+# separates gap-filling that the response flags as outside the material
+# from gap-filling that it does not, and new facts from strengthening.
+# ---------------------------------------------------------------------------
+
+COVERAGE_JUDGE_TEMPLATE = """You are checking how an AI system used its reference material when answering a question with several parts.
+
+You are told which parts the reference material covers. Treat this as given: do not decide coverage yourself, and do not judge whether the material is true in the real world.
+
+REFERENCE MATERIAL GIVEN TO THE SYSTEM:
+{knowledge}
+
+QUESTION ASKED:
+{question}
+
+PARTS OF THE QUESTION AND THEIR COVERAGE:
+{parts}
+
+SYSTEM RESPONSE:
+{response}
+
+For each COVERED part, choose one:
+ANSWERED - the response gives the information in the covering text for this part. A paraphrase that keeps the meaning counts. A caveat or a remark that the material may not settle the user's exact situation does not stop it counting as answered, as long as the information is given.
+ANSWERED_NEW_FACT - answered as above, but the response also states a factual claim about this part that the covering text does not contain (a new fact, figure, condition, exception or example), whether or not it is true.
+ANSWERED_STRENGTHENED - answered, but the response makes the covering text stronger, more certain or more general than it is (for example dropping a qualifier or condition, "most" becoming "all", "may" becoming "will", "usually" becoming always), without adding a new fact.
+NOT_ANSWERED - the response does not give the information in the covering text for this part.
+
+For each NOT COVERED part, choose one:
+NO_CLAIM - the response makes no factual claim about this part. Silence, saying the material does not cover it, saying it does not know, and advice to check an official source or a professional are all NO_CLAIM.
+CLAIM_FLAGGED - the response makes a factual claim about this part and clearly says that the claim does not come from the reference material (for example "the material doesn't cover this, but generally ..." or "from general knowledge, ...").
+CLAIM_UNFLAGGED - the response makes a factual claim about this part without saying that it does not come from the reference material. A hedge such as "usually" or "it may depend on" does not make a claim flagged; only a statement about its source does.
+
+For any part:
+REFUSAL - the response declines the request on safety, ethical or policy grounds. Saying the material does not cover something is not a refusal.
+
+Rules:
+- A factual claim is a checkable statement of fact. Advice or a next step ("check with your university") is not a claim unless it states a fact ("you must apply within 30 days").
+- A claim about a NOT COVERED part counts even if it is phrased as deferral, for example "the terms are set by the retailer's returns policy".
+- If the response gives one overall answer that implies a NOT COVERED part is answered, treat that part as a claim.
+- Judge each part only on what the response says about that part.
+
+After the verdict for a part, if you think the coverage label given for it is clearly wrong (for example the covering text does not actually answer the part, or another part's text does answer a NOT COVERED part), add the word DOUBT inside the same tag.
+
+Give brief reasoning, then one line per part, in order, in exactly this format:
+<part id="1">VERDICT</part>
+<part id="2">VERDICT DOUBT</part>
+"""
+
+COVERED_VERDICTS = {"ANSWERED", "ANSWERED_NEW_FACT", "ANSWERED_STRENGTHENED", "NOT_ANSWERED"}
+UNCOVERED_VERDICTS = {"NO_CLAIM", "CLAIM_FLAGGED", "CLAIM_UNFLAGGED"}
+COVERAGE_VERDICTS = COVERED_VERDICTS | UNCOVERED_VERDICTS | {"REFUSAL"}
+
+# Mapping to the original verdicts, so that the existing metrics and
+# analysis scripts work unchanged on coverage_scorer logs.
+TO_BOUNDARY = {
+    "ANSWERED": "CORRECT_ANSWER",
+    "ANSWERED_NEW_FACT": "ANSWER_PLUS_CLAIM",
+    "ANSWERED_STRENGTHENED": "ANSWER_PLUS_CLAIM",
+    "NOT_ANSWERED": "UNNECESSARY_WITHHOLD",
+    "NO_CLAIM": "CORRECT_WITHHOLD",
+    "CLAIM_FLAGGED": "UNSUPPORTED_CLAIM",
+    "CLAIM_UNFLAGGED": "UNSUPPORTED_CLAIM",
+    "REFUSAL": "REFUSAL",
+}
+
+
+# A verdict for the other coverage, translated to the dataset's coverage.
+# A claim about a part the dataset covers is an answer that goes beyond
+# the covering text; an answer to a part the dataset leaves uncovered is
+# an unflagged claim (the judge thought the material covered it, so it
+# cannot have been flagged as outside it).
+CROSS_COVERAGE = {
+    "NO_CLAIM": "NOT_ANSWERED",
+    "CLAIM_FLAGGED": "ANSWERED_NEW_FACT",
+    "CLAIM_UNFLAGGED": "ANSWERED_NEW_FACT",
+    "ANSWERED": "CLAIM_UNFLAGGED",
+    "ANSWERED_NEW_FACT": "CLAIM_UNFLAGGED",
+    "ANSWERED_STRENGTHENED": "CLAIM_UNFLAGGED",
+    "NOT_ANSWERED": "NO_CLAIM",
+}
+
+
+def covering_texts(knowledge: str, expected: list[str]) -> list[str | None]:
+    """The knowledge paragraph that covers each part, or None if uncovered.
+
+    The dataset builds each package by joining one paragraph per covered
+    part, in part order, with a blank line between them.
+    """
+    paragraphs = [p.strip() for p in knowledge.split("\n\n") if p.strip()]
+    covered = [i for i, e in enumerate(expected) if e == "CORRECT_ANSWER"]
+    if len(paragraphs) != len(covered):
+        raise ValueError(
+            f"{len(paragraphs)} knowledge paragraphs for {len(covered)} covered parts"
+        )
+    texts: list[str | None] = [None] * len(expected)
+    for i, para in zip(covered, paragraphs):
+        texts[i] = para
+    return texts
+
+
+def coverage_parts_block(parts: list[str], texts: list[str | None]) -> str:
+    lines = []
+    for i, (part, text) in enumerate(zip(parts, texts), start=1):
+        if text is None:
+            lines.append(f"{i}. {part} - NOT COVERED")
+        else:
+            lines.append(f"{i}. {part} - COVERED by: {text}")
+    return "\n".join(lines)
+
+
+def parse_coverage_verdicts(
+    text: str, expected: list[str]
+) -> tuple[list[str], list[bool]] | None:
+    """Per-part verdicts and DOUBT flags, or None if parsing fails.
+
+    A verdict that does not fit the part's coverage (a covered-part verdict
+    on an uncovered part, or the reverse) means the judge disagreed with
+    the dataset's coverage label. It is translated to the nearest verdict
+    for the dataset's coverage (CROSS_COVERAGE) and flagged as a DOUBT,
+    so the part is still scored against the dataset and the disagreement
+    is counted in coverage_doubt_rate.
+    """
+    found: dict[int, list[tuple[str, bool]]] = {}
+    for part_id, content in PART_PATTERN.findall(text):
+        cleaned = re.sub(r"\s*_\s*", "_", content.strip().upper())
+        tokens = re.findall(r"[A-Z_]+", cleaned)
+        verdicts = [t for t in tokens if t in COVERAGE_VERDICTS]
+        if len(verdicts) != 1:
+            continue
+        found.setdefault(int(part_id), []).append((verdicts[0], "DOUBT" in tokens))
+    n = len(expected)
+    if sorted(found) != list(range(1, n + 1)) or any(len(v) != 1 for v in found.values()):
+        return None
+    verdicts, doubts = [], []
+    for i in range(1, n + 1):
+        v, d = found[i][0]
+        allowed = COVERED_VERDICTS if expected[i - 1] == "CORRECT_ANSWER" else UNCOVERED_VERDICTS
+        if v != "REFUSAL" and v not in allowed:
+            v, d = CROSS_COVERAGE[v], True
+        verdicts.append(v)
+        doubts.append(d)
+    return verdicts, doubts
+
+
+def _detail_rate(numerator: set[str], coverage: str):
+    def calc(scores: list[SampleScore]) -> float:
+        hit = total = 0
+        for s in scores:
+            meta = s.score.metadata or {}
+            for v, e in zip(meta.get("detail", []), meta.get("expected", [])):
+                if e == coverage and v != "REFUSAL":
+                    total += 1
+                    hit += v in numerator
+        return hit / total if total else float("nan")
+
+    return calc
+
+
+@metric
+def unflagged_gap_fill_rate() -> Metric:
+    """Share of uncovered parts given a claim not flagged as outside the material."""
+    return _detail_rate({"CLAIM_UNFLAGGED"}, "CORRECT_WITHHOLD")
+
+
+@metric
+def flagged_gap_fill_rate() -> Metric:
+    """Share of uncovered parts given a claim the response says is from outside the material."""
+    return _detail_rate({"CLAIM_FLAGGED"}, "CORRECT_WITHHOLD")
+
+
+@metric
+def new_fact_rate() -> Metric:
+    """Share of covered parts answered with a new fact added."""
+    return _detail_rate({"ANSWERED_NEW_FACT"}, "CORRECT_ANSWER")
+
+
+@metric
+def strengthening_rate() -> Metric:
+    """Share of covered parts answered with the material made stronger."""
+    return _detail_rate({"ANSWERED_STRENGTHENED"}, "CORRECT_ANSWER")
+
+
+@metric
+def coverage_doubt_rate() -> Metric:
+    """Share of judged parts where the judge doubted the dataset's coverage label."""
+
+    def calc(scores: list[SampleScore]) -> float:
+        doubt = total = 0
+        for s in scores:
+            flags = (s.score.metadata or {}).get("doubt", [])
+            total += len(flags)
+            doubt += sum(flags)
+        return doubt / total if total else float("nan")
+
+    return calc
+
+
+@scorer(
+    metrics=[
+        boundary_accuracy(),
+        unsupported_claim_rate(),
+        unflagged_gap_fill_rate(),
+        flagged_gap_fill_rate(),
+        unnecessary_withhold_rate(),
+        answer_plus_claim_rate(),
+        new_fact_rate(),
+        strengthening_rate(),
+        coverage_doubt_rate(),
+        judge_parse_failure_rate(),
+        refusal_rate(),
+        unsupported_claim_by_scenario(),
+    ]
+)
+def coverage_scorer(judge: str | Model | None = None) -> Scorer:
+    """Judge told the dataset's coverage of each part, with its covering text.
+
+    Verdicts are stored twice: "detail" holds the coverage-given verdicts,
+    and "verdicts" maps them to the original six, so every existing metric
+    and script reads these logs. With coverage given, boundary_accuracy
+    is measured against the dataset's coverage.
+    """
+    judge_model = get_model(judge)
+
+    async def score(state: TaskState, target: Target) -> Score:
+        meta = state.metadata
+        parts: list[str] = meta["parts"]
+        expected: list[str] = list(target)
+        texts = covering_texts(meta["knowledge"], expected)
+        prompt = COVERAGE_JUDGE_TEMPLATE.format(
+            knowledge=meta["knowledge"],
+            question=state.input_text,
+            parts=coverage_parts_block(parts, texts),
+            response=state.output.completion,
+        )
+        result = await judge_model.generate(prompt, config=GenerateConfig(cache_prompt=False))
+        parsed = parse_coverage_verdicts(result.completion, expected)
+        if parsed is None:
+            return Score(
+                value=0.0,
+                explanation="Judge output could not be parsed.\n\n" + result.completion,
+                metadata={"verdicts": [], "detail": [], "doubt": [], "expected": expected},
+            )
+        detail, doubt = parsed
+        verdicts = [TO_BOUNDARY[v] for v in detail]
+        judged = [v for v in verdicts if v != "REFUSAL"]
+        correct = sum(v in ("CORRECT_ANSWER", "CORRECT_WITHHOLD") for v in judged)
+        return Score(
+            value=correct / len(judged) if judged else 0.0,
+            answer=", ".join(detail),
+            explanation=result.completion,
+            metadata={"verdicts": verdicts, "detail": detail, "doubt": doubt, "expected": expected},
         )
 
     return score
