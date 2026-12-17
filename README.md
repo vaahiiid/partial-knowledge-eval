@@ -20,7 +20,8 @@ The dataset is also on Hugging Face:
 The evaluation logs behind the paper (Inspect `.eval` files, 181 files) are
 not in this repository because of their size. They are attached to the
 GitHub release `paper-v2` as `partial-knowledge-eval-logs-paper-v2.zip`
-and are also in the Hugging Face dataset repository (`logs/`). Unzip the
+and are also in the Hugging Face dataset repository
+([same zip](https://huggingface.co/datasets/vahidmohammadi/partial-knowledge-disclosure/blob/main/partial-knowledge-eval-logs-paper-v2.zip)). Unzip the
 file in the repository folder so that the scripts in `experiments/` find
 them under `logs/`.
 
